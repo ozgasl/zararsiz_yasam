@@ -1,8 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Duyurular from "../components/Duyurular.astro";
-import { metinler, kitapAyarlari, md, mdSatir } from "../site.js";
+import { metinler, kitapAyarlari, md, mdSatir, gorsel } from "../site.js";
 const base = import.meta.env.BASE_URL;
+const kapak = gorsel("/assets/img/kabuk-kapak.png", base);
 
 const k = metinler.kitap;
 
@@ -22,7 +23,10 @@ const magazalar = (kitapAyarlari.magazalar ?? []).map((m) => ({
     <div class="book-panel reveal">
       <div class="book-cover">
         <div class="book-badge">Kitap</div>
-        <img src={`${base}assets/img/kabuk-kapak.jpg`} alt="Kabuk kitabı kapağı">
+        <picture>
+          {kapak.webpSrcset && <source type="image/webp" srcset={kapak.webpSrcset} />}
+          <img src={kapak.src} width={kapak.width} height={kapak.height} alt="Kabuk kitabı kapağı">
+        </picture>
       </div>
       <div class="book-body">
         <p class="eyebrow">{k.ustbaslik}</p>

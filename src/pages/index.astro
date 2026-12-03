@@ -67,6 +67,7 @@ try {
 const ana = metinler.anasayfa;
 const kitap = metinler.kitap;
 const heroFoto = gorsel(ana.hero_foto, base);
+const kapak = gorsel("/assets/img/kabuk-kapak.png", base);
 
 // İkon ve link kodda kalıyor; panelden yalnızca başlık ve açıklama değişir.
 // Sabit listeyi geziyoruz: Melis panelde bir kutuyu silse de sayfa bozulmaz.
@@ -123,7 +124,10 @@ const satista = kitapAyarlari.satista_mi === true;
     <div class="book-panel reveal">
       <div class="book-cover">
         <div class="book-badge">Kitap</div>
-        <img src={`${base}assets/img/kabuk-kapak.jpg`} alt="Kabuk kitabı kapağı">
+        <picture>
+          {kapak.webpSrcset && <source type="image/webp" srcset={kapak.webpSrcset} />}
+          <img src={kapak.src} width={kapak.width} height={kapak.height} alt="Kabuk kitabı kapağı">
+        </picture>
       </div>
       <div class="book-body">
         <p class="eyebrow">{kitap.ustbaslik}</p>

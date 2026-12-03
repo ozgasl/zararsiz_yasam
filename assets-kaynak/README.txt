@@ -33,7 +33,20 @@ Bir dönem alt bilgi için `logo-light.png` kullanıldı; o HER ŞEYİ açıyord
 daire ve ağaç dalları solduğu için vazgeçildi. Dosya bu klasörde duruyor,
 sitede kullanılmıyor.
 
-ANA SAYFA PORTRESİ
+ANA SAYFA PORTRESİ — ARALIK 2026 GÜNCELLEMESİ
+Şu an sitede: anasayfa-melis-kabuk.jpg / .webp (420x602) ve @2x (840x1204).
+Kaynak: assets-kaynak/anasayfa-kabuk-ile.webp (1199x1312, Melis'in yolladığı,
+Kabuk kitabıyla). Kemer çerçeveye uysun diye soldan 915x1312 kırpıldı (fincan
+ve denizin sağ yarısı dışarıda). Alıntı kartı kitabı örtmesin diye
+global.css'te fotoğrafın SOL altına alındı.
+Eski gerçek-fotoğraf portre (anasayfa-melis.*, aşağıda) public'te duruyor ama
+kullanılmıyor.
+
+KİTAP KAPAĞI (anasayfa bandı + /kitap/)
+kabuk-kapak.png / .webp : 616x932, şeffaf zeminli gerçek kapak mockup'ı.
+Şeffaf olduğu için CSS'te box-shadow yerine filter:drop-shadow kullanılıyor.
+
+ESKİ PORTRE (Ağustos 2026)
 anasayfa-melis.jpg / .webp      : 420x623  (1x)
 anasayfa-melis@2x.jpg / .webp   : 840x1247 (2x)
 

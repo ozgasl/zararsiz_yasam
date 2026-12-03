@@ -64,7 +64,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(244,238,226,.86);backdro
 .hero-media{position:relative}
 .hero-photo{border-radius:240px 240px 18px 18px;overflow:hidden;box-shadow:0 24px 60px -28px rgba(46,37,29,.45);max-width:420px;margin-left:auto}
 .hero-photo img{width:100%;height:100%;object-fit:cover}
-.pullquote{position:absolute;right:-14px;bottom:18px;max-width:215px;background:var(--cream);padding:22px 22px 20px;border-radius:16px;border:1px solid var(--line);box-shadow:0 14px 34px -20px rgba(46,37,29,.4)}
+/* Alıntı kartı fotoğrafın sol altında durur: sağ altta Melis'in elindeki kitabı örter. Fotoğraf sağa yaslı (max 420px), kart onun sol kenarına göre konumlanır. */
+.pullquote{position:absolute;left:max(-14px,calc(100% - 434px));bottom:18px;max-width:215px;background:var(--cream);padding:22px 22px 20px;border-radius:16px;border:1px solid var(--line);box-shadow:0 14px 34px -20px rgba(46,37,29,.4)}
 .pullquote .q{font-family:"Cormorant Garamond",serif;font-size:3rem;line-height:.4;color:var(--wine);display:block;height:24px}
 .pullquote p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.28rem;line-height:1.32;color:var(--ink)}
 
@@ -72,7 +73,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(244,238,226,.86);backdro
 .book{padding:26px 0 64px}
 .book-panel{background:var(--sand);border-radius:34px;padding:48px 50px;display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;position:relative;overflow:hidden}
 .book-cover{position:relative;display:flex;flex-direction:column;align-items:flex-start}
-.book-cover img{border-radius:8px;box-shadow:0 26px 50px -22px rgba(46,37,29,.6);width:230px;margin:0 auto}
+/* Kapak şeffaf zeminli bir mockup: kutu gölgesi/yuvarlak köşe kare bir çerçeve çizerdi, drop-shadow kitabın kendi silüetini izler. */
+.book-cover img{filter:drop-shadow(0 22px 26px rgba(46,37,29,.38));width:250px;height:auto;margin:0 auto}
 .book-badge{position:static;display:inline-flex;align-items:center;width:fit-content;margin:0 0 14px;padding:0 0 4px;font-family:"EB Garamond",serif;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--wine);border-bottom:1px solid var(--wine)}
 .book-body .eyebrow{margin-bottom:10px}
 .book-body h2{font-size:clamp(2rem,3.4vw,2.9rem);margin-bottom:16px}
@@ -206,7 +208,7 @@ footer{background:var(--wine);color:#E9D9CB}
   .burger.open span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg)}
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .hero-photo{margin:0 auto;max-width:360px}
-  .pullquote{right:0}
+  .pullquote{left:max(0px,calc(50% - 180px))}
   .book-panel{grid-template-columns:1fr;gap:32px;padding:40px 30px;text-align:center}
   .book-cover{align-items:center}
   .book-actions{justify-content:center}
