@@ -182,6 +182,17 @@ HANDOVER.md         Melis'e yönelik devir teslim dokümanı
   çıkıyor); yükseltmeden önce panelde fotoğraflı bir deneme kaydı yap ve
   `config.yml`'ı yeni sürümün JSON şemasına (`schema/sveltia-cms.json`, npm
   paketinin içinde) karşı doğrula.
+- **Duyuru bandında kenar geçişleri yalnızca akan bantta** (Kasım 2026).
+  `Duyurular.astro`'daki bant, yazı içeri girip çıkıyormuş gibi görünsün diye
+  iki kenarda 40px'lik zemin→şeffaf geçiş katmanı taşıyor. Tek duyuru olunca
+  bant akmıyor, yazı tam sol kenardan başlıyor ve bu katman tarihin ilk
+  karakterini örtüyordu: "5 Aralık 2026" bantta "ARALIK 2026" görünüyordu (kayıt
+  ve HTML doğruydu). Çözüm: geçişler `.duyuru-marquee.is-flowing` sınıfına
+  bağlı; sınıfı sunucu birden çok duyuru varken koyuyor, ölçüm betiği içerik
+  banda sığınca kaldırıyor, `prefers-reduced-motion`'da da gizleniyor. Kenar
+  geçişini sınıfsız `.duyuru-marquee::before/::after`'a geri taşıma. Bandı
+  test ederken hem tek duyuruyla hem iki duyuruyla bak (ikincisi için örnek
+  bir duyuruyu geçici olarak `draft: false` yap, commit'leme).
 
 ## Durum (Ağustos 2026)
 
