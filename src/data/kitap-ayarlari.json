@@ -1,12 +1,26 @@
 {
-  "satista_mi": false,
-  "yakinda_etiketi": "Yakında",
-  "satin_al_etiketi": "Satın Al",
-  "popup_baslik": "Kabuk'u Nereden Alabilirim?",
-  "popup_metin_satista_degil": "Kabuk şu an satışta değil. Satışa çıktığında aşağıdaki kitapçılardan edinebileceksiniz.",
-  "popup_metin_satista": "Kabuk aşağıdaki kitapçılardan temin edilebilir.",
+  "satista_mi": true,
   "magazalar": [
-    { "ad": "DR", "link": "" },
-    { "ad": "idefix", "link": "" }
-  ]
+    {
+      "ad": "Amazon",
+      "link": "https://www.amazon.com.tr/dp/6255796779/?coliid=I2FVUFLJZJF3TN&colid=2IXLD4FBYJ46P&psc=1&ref_=cm_sw_r_cp_ud_lstpd_J7H3YKW9TKVC9CB1J9FV"
+    },
+    {
+      "ad": "Kitap Yurdu",
+      "link": "https://www.kitapyurdu.com/kitap/kabuk/776963.html Kabuk | Kitapyurdu"
+    },
+    {
+      "ad": "BKM Kitap",
+      "link": "https://www.bkmkitap.com/kabuk-999302?_gl=1*1f1iy22*_gcl_au*MjA4MzM0MDYxMy4xNzk2Mzc2MDAz"
+    },
+    {
+      "ad": "Kitap Seç",
+      "link": "https://kitapsec.com/Products/Kabuk-Herdem-Kitap-960412.html"
+    }
+  ],
+  "popup_baslik": "Kabuk'u Nereden Alabilirim?",
+  "popup_metin_satista_degil": "Satışta değil.",
+  "popup_metin_satista": "Kabuk aşağıdaki kitapçılardan temin edilebilir.",
+  "yakinda_etiketi": "Yakında",
+  "satin_al_etiketi": "Satın Al"
 }
