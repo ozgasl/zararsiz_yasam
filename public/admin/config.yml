@@ -13,6 +13,23 @@ backend:
 media_folder: "public/images/blog"
 public_folder: "/images/blog"
 
+# Panelden yüklenen fotoğraflar, GitHub'a gönderilmeden önce tarayıcıda
+# küçültülüp WebP'ye çevriliyor. Sebep (Aralık 2026): telefon fotoğrafları
+# 5-8 MB geliyor; GitHub, gövdesi ~10 saniyede ulaşmayan kayıt isteğini
+# kesiyor ve Büyükada'nın yavaş bağlantısında kayıt "Failed to fetch" ile
+# düşüyordu (Sveltia issue #1084). Sveltia birden çok dosyayı parçalara
+# bölebiliyor ama tek bir büyük dosyayı bölemiyor. 1800 px, sitedeki en geniş
+# kullanımın (2x ekran) üstünde kalıyor. Kaldırma.
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1800
+          height: 1800
+
 collections:
   # Sayfaların içindeki sabit metinler. Eskiden bu cümleler kodun içinde
   # gömülüydü ve değiştirmek için Özgür gerekiyordu; artık buradan düzenleniyor.
