@@ -167,6 +167,21 @@ HANDOVER.md         Melis'e yönelik devir teslim dokümanı
   5,31:1. Ayrıntı ve ölçümler `assets-kaynak/README.txt` içinde.
   Tek dosyaya indirmeye çalışma; daha önce denenen `logo-light.png` her şeyi
   açtığı için daire ve ağaç soluyordu.
+- **Panelde "Failed to fetch" = büyük fotoğraf + yavaş bağlantı** (Aralık 2026).
+  Melis'in fotoğraflı blog yazısı kaydı bu hatayla düşüyordu; aynı gün Kitap
+  Ayarları sorunsuz kaydoluyordu, fotoğrafsız metin de hemen kaydoldu. Sebep:
+  GitHub, gövdesi ~10 saniyede gelmeyen commit isteğini kesiyor, tarayıcı bunu
+  yalnızca ağ hatası olarak görüyor (Sveltia issue #1084, #1012). Sveltia çok
+  dosyayı parçalara bölebiliyor ama tek bir 5-8 MB'lık telefon fotoğrafını
+  bölemiyor; Büyükada bağlantısında her denemede düşüyor. Çözüm:
+  `config.yml` başındaki `media_libraries.default.config.transformations` —
+  fotoğraflar yüklenmeden önce tarayıcıda en fazla 1800 px WebP'ye iniyor.
+  **Bu bloğu kaldırma.** Hata tekrar ederse önce yazıda fotoğraf olup
+  olmadığını sor; Melis'ten fotoğrafsız kayıt denemesi iste. Ayrıca Sveltia
+  `public/admin/index.html`'de **5.1.0'a sabit** (neredeyse her gün sürüm
+  çıkıyor); yükseltmeden önce panelde fotoğraflı bir deneme kaydı yap ve
+  `config.yml`'ı yeni sürümün JSON şemasına (`schema/sveltia-cms.json`, npm
+  paketinin içinde) karşı doğrula.
 
 ## Durum (Ağustos 2026)
 
