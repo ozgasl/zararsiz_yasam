@@ -210,6 +210,34 @@ collections:
                   widget: "list",
                   label_singular: "Madde",
                 }
+              # Etkinlikler bölümü: yaklaşanlar Duyurular'dan ("Kabuk etkinliği
+              # mi?" işaretli), geçmişler "Kabuk Etkinlikleri" kategorisindeki
+              # blog yazılarından kendiliğinden gelir. Buradan yalnızca yazılar.
+              - { label: "\"Etkinlikler\" üst başlığı", name: "etkinlik_ustbaslik", widget: "string" }
+              - {
+                  label: "\"Etkinlikler\" başlığı",
+                  name: "etkinlik_baslik",
+                  widget: "string",
+                  hint: "Anasayfadaki \"İmza Günleri\" bağlantısı bu bölüme gelir.",
+                }
+              - {
+                  label: "\"Etkinlikler\" giriş metni (opsiyonel)",
+                  name: "etkinlik_giris",
+                  widget: "text",
+                  required: false,
+                  hint: "Başlığın altında kısa bir açıklama. Boş bırakırsanız görünmez.",
+                }
+              - {
+                  label: "Yaklaşan etkinlik yokken görünen cümle",
+                  name: "etkinlik_bos",
+                  widget: "string",
+                }
+              - {
+                  label: "\"Geçmiş Etkinlikler\" başlığı",
+                  name: "etkinlik_gecmis_baslik",
+                  widget: "string",
+                  hint: "Kategorisi \"Kabuk Etkinlikleri\" olan blog yazıları bu başlığın altında listelenir. Hiç yazı yoksa başlık da görünmez.",
+                }
 
   # Kitap satışa çıktığı gün Melis'in Özgür'ü beklememesi için.
   - name: "kitap_ayarlari"
@@ -294,7 +322,7 @@ collections:
           name: "categories",
           widget: "list",
           default: [],
-          hint: "Örn: Sağlıklı Yaşam, Kişisel Gelişim, Yaşam Stili",
+          hint: "Örn: Sağlıklı Yaşam, Kişisel Gelişim, Yaşam Stili. Kitapla ilgili bir etkinliği (imza günü, söyleşi, atölye) anlatan yazılar için \"Kabuk Etkinlikleri\" yazın; yazı Kitap sayfasında \"Geçmiş Etkinlikler\" arasında da görünür.",
         }
       - {
           label: "Etiketler",
@@ -336,9 +364,11 @@ collections:
     sortable_fields: ["date", "title"]
     description: >-
       Buraya girdiğiniz duyurular anasayfada, kitap tanıtımının altındaki kayan
-      bantta ve Kitap sayfasında görünür. Ayrı bir sayfası yoktur. Hiç duyuru
-      yoksa bant sitede hiç görünmez. Tarihi geçen duyurular bantta otomatik
-      olarak görünmez olur, silmeniz gerekmez.
+      bantta görünür. "Kabuk etkinliği mi?" kutusunu işaretlediğiniz duyurular
+      (imza günü, söyleşi, atölye gibi) ayrıca Kitap sayfasındaki "İmza Günleri
+      ve Kabuk Etkinlikleri" bölümünde de listelenir. Ayrı bir sayfası yoktur.
+      Hiç duyuru yoksa bant sitede hiç görünmez. Tarihi geçen duyurular
+      kendiliğinden kaybolur, silmeniz gerekmez.
     fields:
       - {
           label: "Başlık",
@@ -366,6 +396,14 @@ collections:
           required: false,
           hint: "Buraya SADECE adres yazın, yer adı değil. Örn: /blog/kabuk-imza-gunu/ veya https://... Boş bırakabilirsiniz; yer adı yukarıdaki \"Yer\" alanına yazılır.",
           pattern: ["^$|^(https?://|/)", "Adres / ile veya https:// ile başlamalı. Yer adı yazmak için üstteki \"Yer\" alanını kullanın."],
+        }
+      - {
+          label: "Kabuk etkinliği mi?",
+          name: "kitap_etkinligi",
+          widget: "boolean",
+          default: false,
+          required: false,
+          hint: "İmza günü, söyleşi, atölye gibi kitapla ilgili etkinlikler için işaretleyin. Duyuru bantta yine görünür; ayrıca Kitap sayfasındaki \"İmza Günleri ve Kabuk Etkinlikleri\" bölümüne de düşer.",
         }
       - {
           label: "Taslak (yayınlanmasın)",

@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Duyurular from "../components/Duyurular.astro";
+import { getCollection } from "astro:content";
 import { metinler, kitapAyarlari, md, mdSatir, gorsel } from "../site.js";
+import { slugify, firstImage, safeLink } from "../utils.js";
 const base = import.meta.env.BASE_URL;
 const kapak = gorsel("/assets/img/kabuk-kapak.png", base);
 
@@ -15,6 +16,49 @@ const magazalar = (kitapAyarlari.magazalar ?? []).map((m) => ({
   ad: m.ad,
   link: satista && m.link ? m.link : null,
 }));
+
+// İMZA GÜNLERİ VE KABUK ETKİNLİKLERİ (Aralık 2026, Melis'in isteği)
+// Melis için yeni bir sayfa ya da buluşma türü yok; her şey kendiliğinden dolar:
+// - Yaklaşanlar: Duyurular'da "Kabuk etkinliği mi?" işaretli, tarihi geçmemiş
+//   duyurular. Aynı duyuru anasayfadaki kayan bantta da görünür.
+// - Geçmişler: kategorisi "Kabuk Etkinlikleri" olan blog yazıları.
+// Anasayfadaki "İmza Günleri →" bağlantısı #etkinlikler'e gelir.
+const ETKINLIK_KATEGORISI = "Kabuk Etkinlikleri";
+
+const bugun = new Date();
+bugun.setHours(0, 0, 0, 0);
+const iki = (n: number) => String(n).padStart(2, "0");
+
+const yaklasan = (await getCollection("events", ({ data }) => !data.draft && data.kitap_etkinligi))
+  .filter((e) => new Date(e.data.date) >= bugun)
+  .sort((a, b) => new Date(a.data.date).valueOf() - new Date(b.data.date).valueOf())
+  .map((e) => {
+    const d = new Date(e.data.date);
+    const saatVar = d.getHours() !== 0 || d.getMinutes() !== 0;
+    return {
+      gun: d.getDate(),
+      ay: d.toLocaleDateString("tr-TR", { month: "long", year: "numeric" }),
+      haftaGunu: d.toLocaleDateString("tr-TR", { weekday: "long" }),
+      saat: saatVar ? `${iki(d.getHours())}:${iki(d.getMinutes())}` : null,
+      title: e.data.title,
+      location: e.data.location,
+      link: safeLink(e.data.link),
+      // Site statik: derlemeden sonra tarihi geçen etkinliği tarayıcı gizlesin
+      // (sayfadaki küçük betik). Türkiye saatiyle o günün sonu.
+      bitis: `${d.getFullYear()}-${iki(d.getMonth() + 1)}-${iki(d.getDate())}T23:59:59+03:00`,
+    };
+  });
+
+const etkinlikKategoriSlug = slugify(ETKINLIK_KATEGORISI);
+const gecmis = (await getCollection("blog", ({ data }) => !data.draft))
+  .filter((p) => (p.data.categories ?? []).some((c) => slugify(c) === etkinlikKategoriSlug))
+  .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf())
+  .map((p) => ({
+    slug: p.slug,
+    title: p.data.title,
+    date: new Date(p.data.date).toLocaleDateString("tr-TR", { year: "numeric", month: "long", day: "numeric" }),
+    image: p.data.cover || firstImage(p.body),
+  }));
 ---
 <BaseLayout title="Kabuk — Bir Dönüşüm Hikâyesi — Zararsız Yaşam">
 
@@ -107,14 +151,75 @@ const magazalar = (kitapAyarlari.magazalar ?? []).map((m) => ({
   </div>
 </section>
 
-<!-- DUYURULAR (kayan bant — duyuru yoksa hiç görünmez) -->
-<Duyurular variant="page" />
-
-<section style="padding:40px 0 60px">
-  <div class="wrap" style="text-align:center">
-    <a class="txtlink" href={`${base}bulusmalar/#konuk-konusmacilar`}>Söyleşiler ve İmza Günleri →</a>
+<!-- İMZA GÜNLERİ VE KABUK ETKİNLİKLERİ (eskiden burada kayan bant vardı) -->
+<section class="kitap-sec etk-sec" id="etkinlikler">
+  <div class="wrap kitap-wrap">
+    <p class="eyebrow reveal">{k.etkinlik_ustbaslik ?? "Kitapla Buluşmalar"}</p>
+    <h2 class="reveal">{k.etkinlik_baslik ?? "İmza Günleri ve Kabuk Etkinlikleri"}</h2>
+    {k.etkinlik_giris && <div class="reveal bio-body etk-giris" set:html={md(k.etkinlik_giris)}></div>}
+    {yaklasan.length > 0 && (
+      <ul class="etk-list" data-etkinlikler>
+        {yaklasan.map((e) => (
+          <li class="etk" data-bitis={e.bitis}>
+            <div class="etk-tarih" aria-hidden="true">
+              <span class="etk-gun">{e.gun}</span>
+              <span class="etk-ay">{e.ay}</span>
+            </div>
+            <div class="etk-bilgi">
+              <p class="etk-meta">
+                <span class="sr-only">{e.gun} {e.ay}, </span>{e.haftaGunu}{e.saat && <> · {e.saat}</>}
+              </p>
+              <h3 class="etk-baslik">
+                {e.link
+                  ? <a href={e.link} target={e.link.startsWith("http") ? "_blank" : undefined} rel={e.link.startsWith("http") ? "noopener" : undefined}>{e.title}</a>
+                  : e.title}
+              </h3>
+              {e.location && <p class="etk-yer">{e.location}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
+    <p class="etk-bos" hidden={yaklasan.length > 0}>{k.etkinlik_bos ?? "Şu anda planlanmış bir etkinlik bulunmamaktadır."}</p>
   </div>
+  {gecmis.length > 0 && (
+    <div class="wrap etk-gecmis">
+      <p class="eyebrow etk-gecmis-baslik">{k.etkinlik_gecmis_baslik ?? "Geçmiş Etkinlikler"}</p>
+      <div class="posts posts-3">
+        {gecmis.map((it) => (
+          <article class="post">
+            <div class="ph">
+              {it.image
+                ? <img src={`${base}${it.image.replace(/^\//, "")}`} alt={it.title} loading="lazy">
+                : <svg viewBox="0 0 24 24"><path d="M4 16c4-2 5-7 5-10 3 2 6 6 6 10"/></svg>}
+            </div>
+            <h3>{it.title}</h3>
+            <p class="ex">{it.date}</p>
+            <a class="txtlink" href={`${base}blog/${it.slug}/`}>Devamı →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  )}
 </section>
+
+<script is:inline>
+  // Derlemeden sonra tarihi geçen etkinlikleri gizle; hiç kalmazsa boş durum cümlesini göster.
+  (function () {
+    var list = document.querySelector("[data-etkinlikler]");
+    if (!list) return;
+    var now = Date.now(), kalan = 0;
+    list.querySelectorAll("[data-bitis]").forEach(function (li) {
+      var t = Date.parse(li.getAttribute("data-bitis"));
+      if (!isNaN(t) && t < now) li.remove(); else kalan++;
+    });
+    if (!kalan) {
+      list.hidden = true;
+      var bos = document.querySelector(".etk-bos");
+      if (bos) bos.hidden = false;
+    }
+  })();
+</script>
 
 <section style="padding:0 0 80px">
   <div class="wrap" style="text-align:center">
@@ -140,4 +245,29 @@ const magazalar = (kitapAyarlari.magazalar ?? []).map((m) => ({
 .kitap-list { list-style: none; padding: 0; }
 .kitap-list li { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 1.1rem; padding-left: 1.2em; position: relative; }
 .kitap-list li::before { content: "—"; position: absolute; left: 0; color: var(--wine); }
+
+.etk-sec { background: var(--cream2); scroll-margin-top: 94px; }
+.etk-giris { margin-bottom: 26px; }
+.etk-list { list-style: none; padding: 0; margin: 0; }
+.etk { display: flex; gap: 22px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.etk:first-child { border-top: 1px solid var(--line); }
+.etk-tarih { flex: none; width: 92px; text-align: center; color: var(--wine); }
+.etk-gun { display: block; font-family: "Cormorant Garamond", serif; font-size: 2.6rem; line-height: 1; }
+.etk-ay { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin-top: 6px; }
+.etk-meta { color: var(--muted); font-size: .95rem; margin-bottom: 4px; text-transform: capitalize; }
+.etk-baslik { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; line-height: 1.2; margin-bottom: 4px; }
+.etk-baslik a { color: inherit; border-bottom: 1px solid var(--line); }
+.etk-baslik a:hover { color: var(--wine); border-bottom-color: currentColor; }
+.etk-yer { color: var(--muted); font-size: 1.02rem; }
+.etk-bos { color: var(--muted); font-size: 1.1rem; font-style: italic; }
+.etk-bos[hidden] { display: none; }
+.etk-gecmis { margin-top: 48px; }
+.etk-gecmis-baslik { text-align: center; margin-bottom: 22px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (max-width: 560px) {
+  .etk { gap: 14px; }
+  .etk-tarih { width: 64px; }
+  .etk-gun { font-size: 2.1rem; }
+  .etk-ay { font-size: .64rem; letter-spacing: .08em; }
+}
 </style>

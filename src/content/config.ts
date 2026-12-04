@@ -20,8 +20,10 @@ const blog = defineCollection({
   }),
 });
 
-// "Duyurular" — yalnızca anasayfa ve Kitap sayfasındaki kayan bandı besler.
-// Kendi sayfası yoktur; etkinliğin ayrıntıları blog yazısı olarak yazılır.
+// "Duyurular" — anasayfadaki kayan bandı besler. "Kabuk etkinliği" işaretli
+// olanlar ayrıca Kitap sayfasındaki "İmza Günleri ve Kabuk Etkinlikleri"
+// bölümünde listelenir. Kendi sayfası yoktur; etkinliğin ayrıntıları blog
+// yazısı olarak yazılır.
 const events = defineCollection({
   type: "content",
   schema: z.object({
@@ -29,6 +31,7 @@ const events = defineCollection({
     date: z.coerce.date(),
     location: z.string().optional(),
     link: z.string().optional(),
+    kitap_etkinligi: z.boolean().optional().default(false),
     draft: z.boolean().optional().default(false),
   }),
 });

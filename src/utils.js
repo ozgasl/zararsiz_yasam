@@ -22,3 +22,15 @@ export function slugify(str) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
+
+/**
+ * Duyurudaki "Detay Linki" alanı yalnızca gerçek bir adresse bağlantı olur:
+ * "/..." ya da "http(s)://...". "adalar müzesi" gibi düz metinler bağlantı
+ * olmaz. Duyurular bandı ve Kitap sayfasındaki etkinlikler bölümü kullanır.
+ */
+export function safeLink(value) {
+  if (!value) return undefined;
+  const v = String(value).trim();
+  if (!v) return undefined;
+  return /^(https?:\/\/|\/)/.test(v) ? v : undefined;
+}

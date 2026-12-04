@@ -1,8 +1,12 @@
 ---
-// Kayan duyuru bandı — anasayfa (kitap tanıtımının altı) ve Kitap sayfası.
+// Kayan duyuru bandı — anasayfa (kitap tanıtımının altı). Kitap sayfasında
+// Aralık 2026'dan beri bant yok; yerine "Kabuk etkinliği" işaretli duyuruları
+// listeleyen etkinlikler bölümü var (kitap.astro). "page" varyantı o yüzden
+// şu an kullanılmıyor ama duruyor.
 // Admin panelindeki "Duyurular" koleksiyonundan besleniyor (public/admin/config.yml).
 // Yaklaşan duyuru yoksa bant hiç basılmaz, boş bir alan görünmez.
 import { getCollection } from "astro:content";
+import { safeLink } from "../utils.js";
 
 interface Props {
   variant?: "band" | "page";
@@ -11,14 +15,6 @@ const { variant = "band" } = Astro.props as Props;
 
 const today = new Date();
 today.setHours(0, 0, 0, 0);
-
-/** Sadece gerçek bir adres link olsun: "adalar müzesi" gibi düz metinler değil. */
-function safeLink(value?: string): string | undefined {
-  if (!value) return undefined;
-  const v = value.trim();
-  if (!v) return undefined;
-  return /^(https?:\/\/|\/)/.test(v) ? v : undefined;
-}
 
 const items = (await getCollection("events", ({ data }) => !data.draft))
   .filter((e) => new Date(e.data.date) >= today)

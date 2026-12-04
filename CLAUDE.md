@@ -46,9 +46,17 @@ düz CSS dosyası. **İnsan içeren yapay zekâ görseli kullanılmaz.**
 |---|---|---|
 | Blog yazıları | `src/content/blog/*.md` | ✅ |
 | Buluşma kutuları | `src/content/meetups/*.md` | ✅ |
-| Duyurular (kayan bant) | `src/content/events/*.md` | ✅ |
+| Duyurular (kayan bant + Kitap sayfası etkinlikleri) | `src/content/events/*.md` | ✅ |
 | Sayfa metinleri | `src/data/site-metinleri.json` | ✅ |
 | Kitap satış ayarları | `src/data/kitap-ayarlari.json` | ✅ |
+
+**İmza günleri ve Kabuk etkinlikleri** (Aralık 2026): Kitap sayfasındaki
+`#etkinlikler` bölümü, anasayfa banner'ındaki "İmza Günleri →" bağlantısının
+hedefi. Melis için ayrı sayfa ya da buluşma türü yok, bilerek: yaklaşanlar
+Duyurular'da `kitap_etkinligi` ("Kabuk etkinliği mi?") işaretli duyurulardan,
+geçmişler kategorisi "Kabuk Etkinlikleri" olan blog yazılarından gelir
+(`kitap.astro`). Kitap sayfasında artık kayan bant yok. Buluşma kutularına
+(meetups) kitap etkinliği eklenmez — Melis'in kararı, onlar kitaptan bağımsız.
 
 Koleksiyon şemaları `src/content/config.ts`. JSON'lar `src/site.js` üzerinden
 okunur; orada `md()` / `mdSatir()` (markdown → HTML) ve `gorsel()` yardımcıları
