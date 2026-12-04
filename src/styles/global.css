@@ -156,7 +156,17 @@ header{position:sticky;top:0;z-index:50;background:rgba(244,238,226,.86);backdro
 .blog-head h2{font-size:2rem}
 .posts{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .posts-3{grid-template-columns:repeat(3,1fr)}
-.post .ph{aspect-ratio:4/3;border-radius:14px;margin-bottom:12px}
+/* Kartın tamamı tıklanabilir: "Devamı →" bağlantısının alanı kartı kaplıyor.
+   Tek bağlantı kalıyor (klavye ve ekran okuyucu için değişen bir şey yok);
+   fotoğraf, kategori ve başlık da yazıya götürüyor. Kartın içine ikinci bir
+   bağlantı eklenirse ona position:relative;z-index:1 verilmeli. */
+.post{position:relative}
+.post .txtlink::after{content:"";position:absolute;inset:0;border-radius:14px}
+.post .txtlink:focus-visible{outline:none}
+.post .txtlink:focus-visible::after{outline:2px solid var(--wine);outline-offset:6px}
+.post:hover .txtlink{gap:.7em}
+.post .ph{aspect-ratio:4/3;border-radius:14px;margin-bottom:12px;transition:transform .25s}
+.post:hover .ph{transform:translateY(-4px)}
 .post .cat{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;display:block;margin-bottom:6px}
 .post h3{font-size:1.35rem;margin-bottom:8px;line-height:1.15}
 .post .ex{color:var(--muted);font-size:.98rem;margin-bottom:8px}
