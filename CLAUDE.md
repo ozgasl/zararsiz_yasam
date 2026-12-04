@@ -137,6 +137,7 @@ assets-kaynak/      yüksek çözünürlüklü kaynaklar + görsel notları (REA
                     YAYINA GİRMEZ
 migration/          redirects.htaccess, image-manifest.csv, posts-index.csv
 scripts/            fetch-youtube.mjs, recover-images.mjs
+tests/panel/        panel (CMS) uçtan uca testi — npm run test:panel (README içinde)
 docs/prototype.html ilk tek dosyalık tasarım prototipi (referans)
 HANDOVER.md         Melis'e yönelik devir teslim dokümanı
 ```
@@ -204,10 +205,12 @@ HANDOVER.md         Melis'e yönelik devir teslim dokümanı
 - **Panel (CMS) değişikliklerini panelin kendisinden test et** (Özgür'ün
   talebi, Aralık 2026): `config.yml`'a alan eklemek/değiştirmek, Markdown
   dosyasını elle yazıp derlemekle doğrulanmış sayılmaz. Melis'in ilk denemede
-  hata görmemesi için: Sveltia'yı `astro preview` üzerinde **"Yerel Repo ile
-  Çalış"** modunda (yalnızca localhost'ta çıkar) headless Chromium'la aç, formu
-  Melis gibi doldurup kaydet, yazılan dosyayı al, siteyi onunla derle, sonra
-  test verisini sil. Öğrenilenler:
+  hata görmemesi için **`npm run build && npm run test:panel`** çalıştır
+  (`tests/panel/`, ~1 dk): Sveltia'yı **"Yerel Repo ile Çalış"** modunda
+  headless Chromium'la açar, formları Melis gibi doldurup kaydeder, panelin
+  yazdığı dosyalarla siteyi reponun geçici bir kopyasında derleyip sayfaları
+  kontrol eder; çalışma ağacına dokunmaz. Yeni bir panel alanı eklediysen
+  `tests/panel/run.cjs`'e senaryosunu da ekle. Düzeneğin tuzakları:
   - Sveltia'yı unpkg yerine npm paketinden (`npm pack @sveltia/cms@<sürüm>`)
     sun; Türkçe arayüz için paketin `locales/` klasörü de sunulmalı.
   - `showDirectoryPicker`'ı OPFS'e yönlendirme: Chromium OPFS'i "ı", "ğ"

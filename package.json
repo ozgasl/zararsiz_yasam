@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "prebuild": "node scripts/fetch-youtube.mjs",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test:panel": "node tests/panel/run.cjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",
