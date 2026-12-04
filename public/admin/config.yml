@@ -347,7 +347,7 @@ collections:
           # koyduğu için editör metin yerine o görüntüyü ekliyordu. Düz metin
           # editörünü öne alıyoruz; yapıştırma artık metin olarak geliyor.
           modes: ["raw", "rich_text"],
-          hint: "Word'den yapıştırmak için bu sade metin kutusunu kullanın. Kalın yazı **iki yıldız** arasına, ara başlık ## ile yazılır. Fotoğraf eklemek isterseniz sağ üstteki editör seçicisinden zengin metin görünümüne geçip resim simgesini kullanabilirsiniz.",
+          hint: "Word'den yapıştırmak için bu sade metin kutusunu kullanın. Kalın yazı **iki yıldız** arasına, ara başlık ## ile yazılır. Fotoğraf eklemek için önce araç çubuğunun en sağındaki \"markdown\" düğmesine basıp zengin metin görünümüne geçin, sonra resim simgesine basın; \"Göz at\" → \"Yükle\" ile bilgisayarınızdan seçin. Sade metin görünümünde resim simgesi fotoğraf yüklemez.",
         }
 
   # Duyurular yalnızca anasayfadaki ve Kitap sayfasındaki kayan bandı besler.
@@ -410,7 +410,7 @@ collections:
           name: "draft",
           widget: "boolean",
           default: true,
-          hint: "İşaretliyse duyuru bantta görünmez.",
+          hint: "İşaretliyse duyuru sitede görünmez: ne bantta ne de Kitap sayfasındaki etkinlikler bölümünde. Yayınlamak için işareti kaldırın.",
         }
 
   - name: "meetups"

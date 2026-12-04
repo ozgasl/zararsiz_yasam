@@ -201,6 +201,27 @@ HANDOVER.md         Melis'e yönelik devir teslim dokümanı
   geçişini sınıfsız `.duyuru-marquee::before/::after`'a geri taşıma. Bandı
   test ederken hem tek duyuruyla hem iki duyuruyla bak (ikincisi için örnek
   bir duyuruyu geçici olarak `draft: false` yap, commit'leme).
+- **Panel (CMS) değişikliklerini panelin kendisinden test et** (Özgür'ün
+  talebi, Aralık 2026): `config.yml`'a alan eklemek/değiştirmek, Markdown
+  dosyasını elle yazıp derlemekle doğrulanmış sayılmaz. Melis'in ilk denemede
+  hata görmemesi için: Sveltia'yı `astro preview` üzerinde **"Yerel Repo ile
+  Çalış"** modunda (yalnızca localhost'ta çıkar) headless Chromium'la aç, formu
+  Melis gibi doldurup kaydet, yazılan dosyayı al, siteyi onunla derle, sonra
+  test verisini sil. Öğrenilenler:
+  - Sveltia'yı unpkg yerine npm paketinden (`npm pack @sveltia/cms@<sürüm>`)
+    sun; Türkçe arayüz için paketin `locales/` klasörü de sunulmalı.
+  - `showDirectoryPicker`'ı OPFS'e yönlendirme: Chromium OPFS'i "ı", "ğ"
+    içeren dosya adlarını reddediyor (TypeMismatchError). Bellekte sahte bir
+    `FileSystemDirectoryHandle` yaz; Sveltia geçici dosyaya yazıp `move()`
+    ile yeniden adlandırıyor, `move` da olmalı.
+  - Playwright `setFiles`, adında boşluk/Türkçe karakter olan dosyayı
+    aktaramıyor (sessizce hiçbir şey olmuyor). Dosyayı sayfada `File` olarak
+    oluşturup `filechooser.element()`'e `DataTransfer` ile ver.
+  - Sveltia alanları görünür olunca oluşturuyor; kapalı grupları "Genişlet"
+    ile açıp düzenleyici bölmesini kaydır. Alan ipuçları Markdown işleniyor
+    (`![]()` gibi ifadeler kaybolur).
+  - Sveltia yeni dosya adında "İ"yi "i̇" (i + birleşik nokta) yapıyor; derleme
+    ve URL'ler etkilenmiyor (blog URL'si `slug` alanından gelir).
 
 ## Durum (Ağustos 2026)
 
