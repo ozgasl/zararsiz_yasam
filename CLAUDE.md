@@ -11,7 +11,7 @@ birlikte gözden geçirilir → canlıya alınır.
 
 - **Site içeriğinin tamamı Türkçe ve Türkçe kalacak.**
 - Sayfa metinlerinde ziyaretçiye **resmî "siz"** diliyle hitap edilir.
-- `src/content/blog/` altındaki 100 yazı **Melis'in kendi sesi — dokunulmaz**
+- `src/content/blog/` altındaki yazılar **Melis'in kendi sesi — dokunulmaz**
   (dil/yazım düzeltmesi dahil).
 - Özgür ile iletişim Türkçe. Melis'e yazılan notlarda samimi "sen" kullanılır.
 
@@ -25,7 +25,9 @@ düz CSS dosyası. **İnsan içeren yapay zekâ görseli kullanılmaz.**
 ## Teknik
 
 - **Astro 4** statik site, SSR yok. `npm run dev` → 4321, `npm run build` →
-  `dist/`. Temiz build **124 sayfa** (123 + 404 sayfası).
+  `dist/`. Temiz build Aralık 2026'da **140 sayfa** (404 dahil). Sayı Melis
+  yazı/buluşma ekledikçe artar; sabit değil, ama beklenmedik bir düşüş bir
+  sayfanın kaybolduğunu gösterir.
 - Astro 4 tuzağı: içerik koleksiyonlarında `entry.render()` kullanılır;
   `astro:content`'ten `render()` **import edilmez**.
 - `prebuild` adımı `scripts/fetch-youtube.mjs` çalıştırır. **YouTube RSS akışı
@@ -46,6 +48,7 @@ düz CSS dosyası. **İnsan içeren yapay zekâ görseli kullanılmaz.**
 |---|---|---|
 | Blog yazıları | `src/content/blog/*.md` | ✅ |
 | Buluşma kutuları | `src/content/meetups/*.md` | ✅ |
+| Birlikte Çalışalım hizmet sayfaları (3 sabit) | `src/content/hizmetler/*.md` | ✅ (yalnızca düzenleme; ekleme/silme kapalı) |
 | Duyurular (kayan bant + Kitap sayfası etkinlikleri) | `src/content/events/*.md` | ✅ |
 | Sayfa metinleri | `src/data/site-metinleri.json` | ✅ |
 | Kitap satış ayarları | `src/data/kitap-ayarlari.json` | ✅ |
@@ -73,12 +76,21 @@ Sveltia CMS, `public/admin/config.yml`. OAuth relay bir Cloudflare Worker'da:
 `zararsizyasam.ozgasl.workers.dev`. Melis'in GitHub hesabı: `blossomel`.
 
 Panel bölümleri: Site Metinleri · Kitap Ayarları · Blog Yazıları · Duyurular ·
-Buluşmalar.
+Buluşmalar · Birlikte Çalışalım.
 
-- Sveltia **`editorial_workflow` desteklemiyor** (o Decap özelliği).
-  `config.yml`'a eklemeye çalışma. Sonuç: **Melis'in kaydettiği her şey
-  doğrudan `main`'e commit oluyor ve otomatik canlıya çıkıyor** — araya
-  inceleme adımı girmiyor.
+- **Yayın modu `simple` (öntanımlı): Melis'in kaydettiği her şey doğrudan
+  `main`'e commit oluyor ve otomatik canlıya çıkıyor** — araya inceleme adımı
+  girmiyor.
+- Eski not "Sveltia `editorial_workflow` desteklemiyor" **artık doğru değil.**
+  Sveltia 5.x'in şeması `publish_mode` seçeneğini tanıyor (doğrulandı, 5.1.0):
+  `simple` | `preview` (her kayıt bir PR'a gider, önizlemede bakılır, inceleme
+  aşaması yok) | `editorial_workflow` (PR + inceleme aşamaları). Koleksiyon
+  bazında da verilebilir. **Kısıt:** bu akışlar `file` tipi koleksiyonlarda
+  desteklenmiyor — Site Metinleri ve Kitap Ayarları açılsa bile doğrudan
+  yayına gitmeye devam eder. **Açılmadı, denenmedi.** Açmak Özgür ile
+  Melis'in kararı (Melis'in "kaydettim, hemen sitede" alışkanlığı değişir;
+  `deploy.yml`'ın PR dallarını önizlemeye alması gerekir); açılırsa
+  `npm run test:panel` bu modu kapsamıyor, ayrıca test edilmeli.
 - Metin alanlarında `modes: ["raw", "rich_text"]` kullanılıyor. Sebep:
   Sveltia'nın zengin editörü Word'den yapıştırırken panodaki **görüntüyü**
   alıyordu; sade editör öntanımlı olunca metin olarak geliyor. Bunu geri alma.
@@ -124,7 +136,7 @@ src/pages/          index, blog/[...slug], blog/index, kategori/[category],
                     kitap, bonservisler, iletisim, 404, llms.txt
 src/layouts/        BaseLayout.astro (başlık+logo, alt bilgi, fontlar, GA4)
 src/components/     Duyurular.astro (kayan bant)
-src/content/        blog/ (100 yazı) · meetups/ · events/ · config.ts
+src/content/        blog/ · meetups/ · events/ · hizmetler/ · config.ts
 src/data/           site-metinleri.json · kitap-ayarlari.json
                     youtube-latest.json (repoda tutulur — yukarı bak)
 src/site.js         JSON okuma + markdown + görsel yardımcıları
@@ -281,4 +293,5 @@ Melis "bana ve ChatGPT'ye tam yetki ver" diyor. Ayrıştırma:
   araya inceleme girmeden canlıya çıkıyor. Bozuk bir `.astro` düzenlemesi
   build'i düşürür — o durumda FTP deploy hiç çalışmadığı için canlı site son
   iyi hâlinde kalır (kazara oluşmuş bir güvenlik ağı), ama "geçerli ama yanlış"
-  düzenlemeye karşı korumaz.
+  düzenlemeye karşı korumaz. Sveltia'nın `preview`/`editorial_workflow`
+  yayın modu (bkz. CMS) bu tabloyu değiştirebilir: kayıtlar önce PR olur.
