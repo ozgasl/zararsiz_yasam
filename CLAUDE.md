@@ -226,17 +226,30 @@ HANDOVER.md         Melis'e yönelik devir teslim dokümanı
   - Sveltia yeni dosya adında "İ"yi "i̇" (i + birleşik nokta) yapıyor; derleme
     ve URL'ler etkilenmiyor (blog URL'si `slug` alanından gelir).
 
-## Durum (Ağustos 2026)
+## Durum (Aralık 2026)
 
-- 100 blog yazısı eski WordPress veritabanından Markdown'a taşındı; slug'lar
-  eski `/%postname%/` URL'lerinden korundu.
-- Bölüm sayfalarının hepsi dolu (Hakkımda, Birlikte Çalışalım + 3 alt sayfa,
-  Buluşmalar, Kitap, Bonservisler, İletişim).
-- Sayfa metinleri ve kitap satış ayarları CMS'e taşındı — Melis hero cümlesini,
-  alt bilgiyi ve bölüm girişlerini kendi değiştirebiliyor.
-- **Kabuk henüz satışta değil.** `kitap-ayarlari.json` içindeki `satista_mi`
-  kapalı; sitedeki tüm satın alma yerlerinde "Yakında" yazıyor. Melis anahtarı
-  açıp mağaza linklerini girdiğinde kod değişikliği gerekmeden satışa geçer.
+- **Blog:** 103 yazı. 100'ü eski WordPress veritabanından taşındı (slug'lar
+  eski `/%postname%/` URL'lerinden korundu, `legacyUrl` alanı dolu); 3'ünü
+  Melis panelden yazdı (Ekim–Aralık 2026). Bölüm sayfalarının hepsi dolu.
+- **Melis'in panelden düzenledikleri:** sayfa metinleri, kitap satış ayarları,
+  Birlikte Çalışalım'ın 3 hizmet sayfası (`src/content/hizmetler/`, Ağustos
+  2026; yeni sayfa eklenip silinemez), buluşmalar ("Aktif" olan şu an
+  Mindfulness Sohbetleri), duyurular, blog. Kayıtları doğrudan canlıya çıkıyor.
+- **Kabuk satışta** (4 Aralık 2026, Melis panelden açtı). `kitap-ayarlari.json`
+  içinde `satista_mi: true` ve 4 mağaza (Amazon, Kitap Yurdu, BKM Kitap,
+  Kitap Seç); sitedeki "Yakında"lar "Satın Al"a ve mağaza bağlantılarına
+  döndü. Yayınevi Herdem Kitap.
+- **İmza günleri ve Kabuk etkinlikleri** bölümü (Kitap sayfası `#etkinlikler`)
+  canlıda. Henüz işaretli etkinlik yok; ilk imza gününü Melis Duyurular'dan
+  girecek (yukarıdaki "İçerik nerede duruyor" notuna bak).
+- **Panel:** Sveltia 5.1.0'a sabit. Fotoğraflar yüklenmeden önce tarayıcıda
+  ≤1800 px WebP'ye küçülüyor ("Failed to fetch" çözümü, Tuzaklar'a bak).
+  Panel değişiklikleri `npm run test:panel` ile uçtan uca test ediliyor.
+- **Ana sayfa:** blog kartlarının tamamı tıklanabilir; duyuru bandı tek
+  duyuruda akmadan, kenar geçişi olmadan duruyor.
+- **Önbellek:** `.htaccess` Ekim 2026'dan beri HTML ve 404 yanıtlarına
+  `Cache-Control: no-cache` ekliyor. Sunucu öntanımlısı (`max-age=3600`) yüzünden
+  deploy bitmeden istenen yeni bir görselin 404'ü tarayıcıda bir saat kalıyordu.
 
 ## Açık işler
 
