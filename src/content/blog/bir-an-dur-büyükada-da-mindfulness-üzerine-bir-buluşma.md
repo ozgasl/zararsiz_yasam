@@ -1,7 +1,7 @@
 ---
 title: "Bir An Dur: Büyükada'da Mindfulness Üzerine Bir Buluşma"
 date: 2026-12-07T12:15:00
-slug: mindfulnessbuluşması
+slug: mindfulnessbulusmasi
 categories:
   - Mindfulness Sohbetleri
 tags:
