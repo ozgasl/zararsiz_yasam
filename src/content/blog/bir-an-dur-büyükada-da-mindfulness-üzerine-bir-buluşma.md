@@ -7,7 +7,7 @@ categories:
 tags:
   - mindfulness
   - meditasyon
-draft: true
+draft: false
 ---
 
 ![](/images/blog/depo2.webp)
