@@ -2,9 +2,8 @@ name: Alastyr Canlı Yayın
 
 # Bu workflow, main dalına her merge/push olduğunda siteyi build edip
 # Alastyr cPanel üzerindeki public_html klasörüne otomatik yükler (FTPS ile,
-# şifrenin şifresiz gitmemesi için). Melis'in CMS üzerinden yazdığı taslaklar
-# önce ayrı bir dal + PR olarak gelir; bu workflow sadece Özgür PR'ı main'e
-# merge ettikten SONRA çalışır.
+# şifrenin şifresiz gitmemesi için). CMS yayın modu "simple" olduğu için
+# panel kayıtları doğrudan main'e gelir ve bu workflow ile canlıya çıkar.
 #
 # GEREKLİ GITHUB SECRETS (Settings → Secrets and variables → Actions):
 #   FTP_SERVER    -> Alastyr FTP sunucu adresi (örn: ftp.meliszararsiz.com)
@@ -32,6 +31,9 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: alastyr-production-deploy
   cancel-in-progress: false
@@ -44,7 +46,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - run: npm ci

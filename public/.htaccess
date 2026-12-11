@@ -44,10 +44,23 @@
   RewriteRule ^ https://meliszararsiz.com%{REQUEST_URI} [R=301,L]
 </IfModule>
 
+# --- Dizin listeleme ve gizli dosya koruması ---
+# /images/blog/ gibi dizinlerin listelenmesini ve .htaccess ya da
+# FTP-Deploy-Action'ın sunucu köküne yazdığı .ftp-deploy-sync-state.json
+# gibi nokta ile başlayan dosyaların dışarıdan okunmasını engeller.
+Options -Indexes
+
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
 # --- Hata sayfası ---
 ErrorDocument 404 /404.html
 
-# --- Önbellek: HTML ve 404 yanıtları her seferinde sorulsun ---
+# --- Güvenlik başlıkları ve önbellek ---
+# HTML ve 404 yanıtları her seferinde sorulsun:
 # Sunucunun öntanımlısı her yanıta (HTML ve 404 dahil) "max-age=3600,
 # must-revalidate" ekliyordu. Sonuçları:
 #  - Yeni yazı/kart, ziyaretçide bir saate kadar eski HTML ile görünüyordu.
@@ -57,11 +70,32 @@ ErrorDocument 404 /404.html
 # "no-cache" = saklanabilir ama her kullanımda sunucuya sorulur; değişmediyse
 # sunucu gövdesiz 304 döner, yani maliyeti çok düşük.
 # /404.html ErrorDocument olarak da bu kurala girdiği için 404'ler de kapsanıyor.
-# Resimler, CSS ve JS (_astro/) bilerek dokunulmadı: öntanımlı 1 saat kalır.
 <IfModule mod_headers.c>
-  <FilesMatch "\.html$">
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+  <FilesMatch "\.(html|yml|xml)$">
     Header always set Cache-Control "no-cache"
   </FilesMatch>
+
+  # Astro'nun içerik hash'li CSS/JS çıktıları (_astro/) değişince adı da değişir.
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Görseller, ikonlar ve yazı tipleri (200 yanıtı için — 404'ü kapsamaz,
+  # çünkü `always` kullanmıyoruz; böylece eksik görsel 404'ü önbelleğe girmez).
+  <FilesMatch "\.(webp|png|jpe?g|gif|svg|ico|woff2|mp4)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+# --- Gzip sıkıştırma ---
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json image/svg+xml
 </IfModule>
 
 # =====================================================================
@@ -133,7 +167,7 @@ Redirect 301 /farkindalik-ve-meditasyon-ilk-ders-saglikli-yasam-ve-meditasyon-il
 Redirect 301 /fazla-kilolarimi-nasil-verdim-amac-kilo-vermek-mi-yoksa-saglikli-yasamak-mi/ /blog/fazla-kilolarimi-nasil-verdim-amac-kilo-vermek-mi-yoksa-saglikli-yasamak-mi/
 Redirect 301 /goztepe-yoga-sutrada-meditasyon-icin-bulusalim/ /blog/goztepe-yoga-sutrada-meditasyon-icin-bulusalim/
 Redirect 301 /gunluk-kalori-ihtiyacimiz-ve-saglikli-kilo-vermealma-dengesi/ /blog/gunluk-kalori-ihtiyacimiz-ve-saglikli-kilo-vermealma-dengesi/
-Redirect 301 /hello-world/ /blog/hello-world/
+Redirect 301 /hello-world/ /blog/
 Redirect 301 /ic-piyasada-bulunan-ve-tuketilen-gidalara-guvenmiyoruz-peki-cozum-ne/ /blog/ic-piyasada-bulunan-ve-tuketilen-gidalara-guvenmiyoruz-peki-cozum-ne/
 Redirect 301 /instagram-canli-yayina-bekleriz/ /blog/instagram-canli-yayina-bekleriz/
 Redirect 301 /instagram-canli-yayindayiz/ /blog/instagram-canli-yayindayiz/

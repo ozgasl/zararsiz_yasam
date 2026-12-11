@@ -87,12 +87,11 @@ görünmez, siteye hazır olduğunda kutuyu kaldırıp tekrar kaydetmek yeterli.
 ## 5. Barındırma — Alastyr (cPanel)
 
 - **Domain:** meliszararsiz.com
-- **Gerçek web kökü (document root):** `/home/meliszararsiz/public_html`
-  *(cPanel'de birden fazla klasör olabilir — canlı site her zaman bu
-  klasörden servis edilir)*
-- **FTP hesabı:** `ozgasl@meliszararsiz.com` — dizini doğrudan `public_html`
-  olacak şekilde oluşturuldu (projede bu konuda bir karışıklık yaşandı,
-  bkz. §7 "Öğrenilenler").
+- **Gerçek web kökü (document root):** `public_html` *(cPanel'de birden fazla
+  klasör olabilir — canlı site her zaman alan adının bağlı olduğu
+  `public_html` klasöründen servis edilir)*
+- **FTP hesabı:** Sadece `public_html`'e yetkili özel FTP hesabı oluşturuldu
+  (bkz. §7 "Öğrenilenler").
 
 **cPanel giriş bilgileri:**
 - cPanel adresi: `______________________________`
@@ -100,8 +99,8 @@ görünmez, siteye hazır olduğunda kutuyu kaldırıp tekrar kaydetmek yeterli.
 - Şifre: `______________________________`
 
 **FTP bilgileri (GitHub Secrets içinde de kayıtlı, bkz. §6):**
-- FTP sunucu: `ftp.meliszararsiz.com`
-- FTP kullanıcı adı: `ozgasl@meliszararsiz.com`
+- FTP sunucu: `______________________________`
+- FTP kullanıcı adı: `______________________________`
 - FTP şifresi: `______________________________`
 
 ---
@@ -117,8 +116,8 @@ görünmez, siteye hazır olduğunda kutuyu kaldırıp tekrar kaydetmek yeterli.
 
 | Secret adı | Değer | Not |
 |---|---|---|
-| `FTP_SERVER` | `______________________________` | `ftp.meliszararsiz.com` |
-| `FTP_USERNAME` | `______________________________` | `ozgasl@meliszararsiz.com` |
+| `FTP_SERVER` | `______________________________` | Alastyr FTPS sunucu adresi |
+| `FTP_USERNAME` | `______________________________` | Sadece `public_html` yetkili FTP hesabı |
 | `FTP_PASSWORD` | `______________________________` | |
 
 - **Kontrol:** GitHub repo → **Actions** sekmesi → "Alastyr Canlı Yayın" →
@@ -219,7 +218,7 @@ görünmez, siteye hazır olduğunda kutuyu kaldırıp tekrar kaydetmek yeterli.
 |---|---|---|---|
 | GitHub (Melis'in hesabı) | `blossomel` | *(hesabın kendi şifresi, burada saklanmaz)* | |
 | Alastyr cPanel | `______________` | `______________` | |
-| Alastyr FTP | `ozgasl@meliszararsiz.com` | `______________` | |
+| Alastyr FTP | `______________` | `______________` | |
 | Cloudflare | `______________` | `______________` | |
 | GitHub OAuth App (Client ID) | — | `______________` | |
 | GitHub OAuth App (Client Secret) | — | `______________` | |
