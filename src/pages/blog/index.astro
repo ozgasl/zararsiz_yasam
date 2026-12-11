@@ -1,31 +1,86 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import { slugify } from "../../utils.js";
+import { groupCategories } from "../../utils.js";
 
 const posts = (await getCollection("blog", ({ data }) => !data.draft))
   .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
 
-const cats = [...new Set(posts.flatMap((p) => p.data.categories ?? []))].sort();
+const cats = groupCategories(posts);
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Blog Yazıları — Zararsız Yaşam">
+<BaseLayout
+  title="Blog Yazıları — Zararsız Yaşam"
+  description="Melis Zararsız'ın farkındalık, yin yoga, meditasyon, bilinçli yaşam ve kitaplar üzerine blog yazıları arşivi."
+>
   <div class="page-head">
     <p class="eyebrow">Blog Yazıları</p>
     <h1>Yazılar</h1>
     <p>Farkındalık, yin yoga, meditasyon, yaşam notları ve daha fazlası üzerine yazılar.</p>
   </div>
-  <div class="cat-chips">
-    {cats.map((c) => <a href={`${base}kategori/${slugify(c)}/`}>{c}</a>)}
+  <div class="blog-filter">
+    <label class="sr-only" for="blog-ara">Yazılarda ara</label>
+    <input
+      type="search"
+      id="blog-ara"
+      class="blog-search"
+      placeholder="Yazılarda ara…"
+      autocomplete="off"
+    />
+    <span class="blog-count" id="blog-sayac" aria-live="polite">{posts.length} yazı</span>
   </div>
-  <ul class="postlist">
-    {posts.map((p) => (
-      <li>
-        {p.data.categories?.[0] && <span class="cat">{p.data.categories[0]}</span>}
-        <h2><a href={`${base}blog/${p.slug}/`}>{p.data.title}</a></h2>
-        <time>{new Date(p.data.date).toLocaleDateString("tr-TR", { year: "numeric", month: "long", day: "numeric" })}</time>
-      </li>
-    ))}
+  <div class="cat-chips">
+    {cats.map((c) => <a href={`${base}kategori/${c.slug}/`}>{c.name}</a>)}
+  </div>
+  <ul class="postlist" id="blog-liste">
+    {posts.map((p) => {
+      const d = new Date(p.data.date);
+      const aramaMetni = [p.data.title, ...(p.data.categories ?? []), ...(p.data.tags ?? [])]
+        .join(" ")
+        .toLocaleLowerCase("tr-TR");
+      return (
+        <li data-ara={aramaMetni}>
+          {p.data.categories?.[0] && <span class="cat">{p.data.categories[0]}</span>}
+          <h2><a href={`${base}blog/${p.slug}/`}>{p.data.title}</a></h2>
+          <time datetime={d.toISOString().slice(0, 10)}>
+            {d.toLocaleDateString("tr-TR", { year: "numeric", month: "long", day: "numeric" })}
+          </time>
+        </li>
+      );
+    })}
   </ul>
+  <p class="blog-empty" id="blog-bos" hidden>Aramanızla eşleşen yazı bulunamadı.</p>
 </BaseLayout>
+
+<script is:inline>
+  (function () {
+    var input = document.getElementById("blog-ara");
+    var list = document.getElementById("blog-liste");
+    var sayac = document.getElementById("blog-sayac");
+    var bos = document.getElementById("blog-bos");
+    if (!input || !list) return;
+    var items = Array.prototype.slice.call(list.children);
+    input.addEventListener("input", function () {
+      var q = input.value.trim().toLocaleLowerCase("tr-TR");
+      var gorunen = 0;
+      items.forEach(function (li) {
+        var metin = li.getAttribute("data-ara") || "";
+        var ok = !q || metin.indexOf(q) !== -1;
+        li.hidden = !ok;
+        if (ok) gorunen++;
+      });
+      if (sayac) sayac.textContent = gorunen + " yazı";
+      if (bos) bos.hidden = gorunen > 0;
+    });
+  })();
+</script>
+
+<style>
+.blog-filter { max-width: var(--max); margin: 22px auto 14px; padding: 0 28px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.blog-search { flex: 0 1 340px; width: 100%; font-family: "EB Garamond", Georgia, serif; font-size: 1rem; padding: .55em 1.1em; border-radius: 999px; border: 1px solid var(--line); background: var(--cream2); color: var(--ink); }
+.blog-search:focus { outline: 2px solid var(--wine); outline-offset: 2px; border-color: var(--wine); }
+.blog-count { color: var(--muted); font-size: .95rem; font-style: italic; }
+.blog-empty { max-width: var(--max); margin: 0 auto; padding: 10px 28px 60px; color: var(--muted); font-style: italic; }
+.blog-empty[hidden], .postlist li[hidden] { display: none; }
+</style>

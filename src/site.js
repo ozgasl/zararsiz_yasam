@@ -17,16 +17,26 @@ export { default as kitapAyarlari } from "./data/kitap-ayarlari.json";
 
 marked.use({ gfm: true, breaks: false });
 
+const escAttr = (s) =>
+  String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
 // Dış siteye giden linkler yeni sekmede açılsın (site içi linkler aynı sekmede).
 marked.use({
   renderer: {
     link(token) {
-      const href = token.href ?? "";
+      const rawHref = String(token.href ?? "").trim();
       const govde = this.parser.parseInline(token.tokens ?? []);
-      const baslik = token.title ? ` title="${token.title}"` : "";
-      const disari = /^https?:\/\//i.test(href);
+      if (/^(?:javascript|data|vbscript):/i.test(rawHref)) {
+        return govde;
+      }
+      const baslik = token.title ? ` title="${escAttr(token.title)}"` : "";
+      const disari = /^https?:\/\//i.test(rawHref);
       const ek = disari ? ' target="_blank" rel="noopener"' : "";
-      return `<a href="${href}"${baslik}${ek}>${govde}</a>`;
+      return `<a href="${escAttr(rawHref)}"${baslik}${ek}>${govde}</a>`;
     },
   },
 });

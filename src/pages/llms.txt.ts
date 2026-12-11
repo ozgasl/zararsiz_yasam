@@ -103,7 +103,7 @@ export const GET: APIRoute = async ({ site }) => {
     for (const b of bulusmalar) {
       const kSlug = b.data.category ? slugify(b.data.category) : null;
       const adet = kSlug ? kategoriler.get(kSlug)?.adet ?? 0 : 0;
-      const hedef = adet > 0 ? url(`kategori/${kSlug}/`) : url(`bulusmalar/#${b.slug}`);
+      const hedef = url(`bulusmalar/${b.slug}/`);
       yaz(`- [${sade(b.data.title)}](${hedef})${adet > 0 ? `: ${adet} yazı` : ""}`);
     }
     yaz();

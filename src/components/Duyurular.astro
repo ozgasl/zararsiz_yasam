@@ -6,29 +6,37 @@
 // Admin panelindeki "Duyurular" koleksiyonundan besleniyor (public/admin/config.yml).
 // Yaklaşan duyuru yoksa bant hiç basılmaz, boş bir alan görünmez.
 import { getCollection } from "astro:content";
-import { safeLink } from "../utils.js";
+import { safeLink, resolveLink } from "../utils.js";
 
 interface Props {
   variant?: "band" | "page";
 }
 const { variant = "band" } = Astro.props as Props;
+const base = import.meta.env.BASE_URL;
 
 const today = new Date();
 today.setHours(0, 0, 0, 0);
+const iki = (n: number) => String(n).padStart(2, "0");
 
 const items = (await getCollection("events", ({ data }) => !data.draft))
   .filter((e) => new Date(e.data.date) >= today)
   .sort((a, b) => new Date(a.data.date).valueOf() - new Date(b.data.date).valueOf())
-  .map((e) => ({
-    date: new Date(e.data.date).toLocaleDateString("tr-TR", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    }),
-    location: e.data.location,
-    title: e.data.title,
-    link: safeLink(e.data.link),
-  }));
+  .map((e) => {
+    const d = new Date(e.data.date);
+    const link = resolveLink(safeLink(e.data.link), base);
+    return {
+      date: d.toLocaleDateString("tr-TR", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }),
+      location: e.data.location,
+      title: e.data.title,
+      link,
+      // Site statik: derlemeden sonra tarihi geçen duyuruyu tarayıcı gizlesin.
+      bitis: `${d.getFullYear()}-${iki(d.getMonth() + 1)}-${iki(d.getDate())}T23:59:59+03:00`,
+    };
+  });
 
 // Kesintisiz akış için liste iki kez basılıyor (ikinci kopya ekran
 // okuyuculardan gizli). Tek duyuru varsa bant sabit durur.
@@ -36,14 +44,14 @@ const scroll = items.length > 1;
 ---
 
 {items.length > 0 && (
-  <section class={`duyuru ${variant === "band" ? "duyuru-band" : "duyuru-page"}`}>
+  <section class={`duyuru ${variant === "band" ? "duyuru-band" : "duyuru-page"}`} data-duyuru-band>
     <div class="wrap duyuru-wrap">
       <p class="eyebrow duyuru-label">Duyurular</p>
       <div class:list={["duyuru-marquee", { "is-flowing": scroll }]}>
         <div class="duyuru-track" class:list={[{ "is-scrolling": scroll }]}>
           <span class="duyuru-group">
             {items.map((it) => (
-              <span class="duyuru-item">
+              <span class="duyuru-item" data-bitis={it.bitis}>
                 {it.link ? (
                   <a
                     href={it.link}
@@ -71,12 +79,29 @@ const scroll = items.length > 1;
           {scroll && (
             <span class="duyuru-group" aria-hidden="true">
               {items.map((it) => (
-                <span class="duyuru-item">
-                  <span class="d-date">{it.date}</span>
-                  {it.location && <span class="d-sep">·</span>}
-                  {it.location && <span class="d-loc">{it.location}</span>}
-                  <span class="d-sep">·</span>
-                  <span class="d-title">{it.title}</span>
+                <span class="duyuru-item" data-bitis={it.bitis}>
+                  {it.link ? (
+                    <a
+                      href={it.link}
+                      tabindex="-1"
+                      target={it.link.startsWith("http") ? "_blank" : undefined}
+                      rel={it.link.startsWith("http") ? "noopener" : undefined}
+                    >
+                      <span class="d-date">{it.date}</span>
+                      {it.location && <span class="d-sep">·</span>}
+                      {it.location && <span class="d-loc">{it.location}</span>}
+                      <span class="d-sep">·</span>
+                      <span class="d-title">{it.title}</span>
+                    </a>
+                  ) : (
+                    <>
+                      <span class="d-date">{it.date}</span>
+                      {it.location && <span class="d-sep">·</span>}
+                      {it.location && <span class="d-loc">{it.location}</span>}
+                      <span class="d-sep">·</span>
+                      <span class="d-title">{it.title}</span>
+                    </>
+                  )}
                 </span>
               ))}
             </span>
@@ -89,6 +114,30 @@ const scroll = items.length > 1;
 
 <script is:inline>
   (function () {
+    var sections = document.querySelectorAll("[data-duyuru-band]");
+    if (!sections.length) return;
+    var now = Date.now();
+    sections.forEach(function (sec) {
+      sec.querySelectorAll(".duyuru-item[data-bitis]").forEach(function (el) {
+        var t = Date.parse(el.getAttribute("data-bitis"));
+        if (!isNaN(t) && t < now) el.remove();
+      });
+      var firstGroup = sec.querySelector(".duyuru-group");
+      var remaining = firstGroup ? firstGroup.querySelectorAll(".duyuru-item").length : 0;
+      if (remaining === 0) {
+        sec.remove();
+        return;
+      }
+      if (remaining === 1) {
+        var track = sec.querySelector(".duyuru-track");
+        var marquee = sec.querySelector(".duyuru-marquee");
+        if (track) track.classList.remove("is-scrolling");
+        if (marquee) marquee.classList.remove("is-flowing");
+        var groups = sec.querySelectorAll(".duyuru-group");
+        if (groups.length > 1) groups[1].remove();
+      }
+    });
+
     var bands = document.querySelectorAll(".duyuru-marquee");
     if (!bands.length) return;
     function measure() {
