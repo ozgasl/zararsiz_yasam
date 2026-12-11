@@ -4,6 +4,7 @@ import { metinler, mdSatir } from "../site.js";
 import { getCollection } from "astro:content";
 const base = import.meta.env.BASE_URL;
 const bc = metinler.birlikte_calisalim;
+const eposta = metinler.altbilgi.eposta;
 
 const ICONS: Record<string, string> = {
   "mindfulness-koclugu": '<path d="M12 3v18M5 8c3 0 5 2 7 4M19 8c-3 0-5 2-7 4"/>',
@@ -14,7 +15,7 @@ const ICONS: Record<string, string> = {
 const hizmetler = (await getCollection("hizmetler", ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title="Birlikte Çalışalım — Zararsız Yaşam">
+<BaseLayout title="Birlikte Çalışalım — Zararsız Yaşam" description={bc.lead}>
 
 <section class="svc-hero">
   <div class="wrap svc-hero-wrap">
@@ -30,13 +31,13 @@ const hizmetler = (await getCollection("hizmetler", ({ data }) => !data.draft))
     <div class="services">
       {hizmetler.map((h) => (
         <div class="service reveal" id={h.slug}>
-          <div class="svc-ico"><svg viewBox="0 0 24 24" set:html={ICONS[h.slug] ?? ICONS.meditasyon} /></div>
+          <div class="svc-ico"><svg aria-hidden="true" viewBox="0 0 24 24" set:html={ICONS[h.slug] ?? ICONS.meditasyon} /></div>
           <h3>{h.data.title}</h3>
           <p>{h.data.lead}</p>
           {h.data.tags.length > 0 && <p class="svc-tags">{h.data.tags.join(" · ")}</p>}
           <div class="svc-links">
             <a class="txtlink" href={`${base}birlikte-calisalim/${h.slug}/`}>Detaylar →</a>
-            <a class="txtlink" href="mailto:ben@meliszararsiz.com">İletişime geç →</a>
+            <a class="txtlink" href={`mailto:${eposta}`}>İletişime geçin →</a>
           </div>
         </div>
       ))}
@@ -78,7 +79,7 @@ const hizmetler = (await getCollection("hizmetler", ({ data }) => !data.draft))
     <div class="reveal" style="background:var(--sand);border-radius:28px;padding:50px 30px;max-width:640px;margin:0 auto">
       <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;margin-bottom:16px">Birlikte başlayalım</h2>
       <p style="color:var(--muted);max-width:34em;margin:0 auto 28px;font-size:1.1rem">Soru sormak veya rezervasyon için bana doğrudan yazabilirsiniz.</p>
-      <a class="btn btn-primary" href="mailto:ben@meliszararsiz.com">ben@meliszararsiz.com</a>
+      <a class="btn btn-primary" href={`mailto:${eposta}`}>{eposta}</a>
     </div>
   </div>
 </section>

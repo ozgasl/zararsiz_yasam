@@ -13,7 +13,7 @@ export default defineConfig({
       // Sitedeki bağlantılar sonu eğik çizgili (trailingSlash: "always");
       // sitemap de aynı biçimi kullanmalı, yoksa Google gereksiz yönlendirme görür.
       changefreq: "weekly",
-      filter: (sayfa) => !sayfa.includes("/admin"),
+      filter: (sayfa) => !sayfa.includes("/admin") && !sayfa.endsWith("/404/") && !sayfa.endsWith("/404.html"),
     }),
   ],
 });

@@ -7,7 +7,7 @@
 // derlenir.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import { slugify, firstImage } from "../../utils.js";
+import { slugify, firstImage, excerpt } from "../../utils.js";
 
 const ICONS: Record<string, string> = {
   kitap: '<path d="M4 5h16v14H4zM4 9h16"/>',
@@ -49,8 +49,9 @@ const items = archived.map((p) => ({
   date: new Date(p.data.date).toLocaleDateString("tr-TR", { year: "numeric", month: "long", day: "numeric" }),
   image: p.data.cover || firstImage(p.body),
 }));
+const desc = excerpt(meetup.body) || `${meetup.data.title} — Zararsız Yaşam buluşmaları.`;
 ---
-<BaseLayout title={`${meetup.data.title} — Zararsız Yaşam`}>
+<BaseLayout title={`${meetup.data.title} — Zararsız Yaşam`} description={desc}>
 
 <section class="bls-hero">
   <div class="wrap bls-hero-wrap">

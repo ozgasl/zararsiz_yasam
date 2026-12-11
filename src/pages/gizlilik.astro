@@ -1,0 +1,80 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { metinler } from "../site.js";
+const alt = metinler.altbilgi;
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Gizlilik ve Çerezler — Zararsız Yaşam"
+  description="meliszararsiz.com gizlilik ilkeleri, çerez kullanımı ve 6698 sayılı KVKK kapsamında ziyaretçi aydınlatma metni."
+>
+  <article class="prose">
+    <p class="eyebrow">Aydınlatma Metni</p>
+    <h1>Gizlilik ve Çerezler</h1>
+    <p class="post-meta">Son güncelleme: Aralık 2026</p>
+
+    <p>
+      <strong>meliszararsiz.com</strong> (Zararsız Yaşam), Melis Zararsız tarafından
+      yönetilen statik bir kişisel web sitesidir. Bu sayfada, siteyi ziyaret
+      ettiğinizde hangi bilgilerin işlendiğini ve 6698 sayılı Kişisel Verilerin
+      Korunması Kanunu (KVKK) kapsamındaki haklarınızı sade ve şeffaf biçimde
+      paylaşıyoruz.
+    </p>
+
+    <h2>1. Sitede Toplanan Veriler</h2>
+    <p>
+      Bu sitede üyelik sistemi, yorum formu, ödeme altyapısı ya da veri tabanı
+      bulunmamaktadır. Ziyaretiniz sırasında adınız, telefon numaranız veya
+      e-posta adresiniz otomatik olarak toplanmaz.
+    </p>
+    <p>
+      İletişim bağlantıları üzerinden <a href={`mailto:${alt.eposta}`}>{alt.eposta}</a>
+      adresine kendi isteğinizle e-posta gönderdiğinizde, yalnızca ilettiğiniz
+      mesaj ve iletişim bilgileriniz talebinizi yanıtlamak amacıyla kullanılır;
+      üçüncü kişilerle paylaşılmaz.
+    </p>
+
+    <h2>2. Çerezler ve Üçüncü Parti Hizmetler</h2>
+    <ul>
+      <li>
+        <strong>Google Analytics 4:</strong> Canlı sitede hangi yazıların ve
+        sayfaların ilgi gördüğünü anonimleştirilmiş istatistikler hâlinde
+        anlayabilmek için Google Analytics kullanılmaktadır. Tarayıcı ayarlarınızdan
+        çerezleri engelleyebilir veya Google'ın sunduğu
+        <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Analytics devre dışı bırakma eklentisini</a>
+        kullanabilirsiniz.
+      </li>
+      <li>
+        <strong>Gömülü Medya (Spotify ve YouTube):</strong> Anasayfada yer alan
+        Spotify podcast oynatıcısı ve bazı blog yazılarındaki YouTube video
+        oynatıcıları, bu platformların kendi gizlilik politikaları kapsamında
+        çerez yerleştirebilir.
+      </li>
+      <li>
+        <strong>Yazı Tipleri:</strong> Sayfa tipografisi için Google Fonts
+        hizmeti kullanılmaktadır.
+      </li>
+    </ul>
+
+    <h2>3. Dış Bağlantılar</h2>
+    <p>
+      Kitap satış mağazalarına, sosyal medya hesaplarına (Instagram, YouTube,
+      Spotify) veya kaynak sitelere verilen dış bağlantılar ilgili platformların
+      kendi gizlilik politikalarına tabidir.
+    </p>
+
+    <h2>4. KVKK Kapsamındaki Haklarınız</h2>
+    <p>
+      6698 sayılı KVKK'nın 11. maddesi uyarınca kişisel verilerinizin işlenip
+      işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, verilerin
+      düzeltilmesini veya silinmesini isteme haklarına sahipsiniz. Tüm soru ve
+      talepleriniz için <a href={`mailto:${alt.eposta}`}>{alt.eposta}</a> adresine
+      yazabilirsiniz.
+    </p>
+
+    <p style="margin-top:40px">
+      <a class="txtlink" href={base}>← Anasayfa</a>
+    </p>
+  </article>
+</BaseLayout>

@@ -15,7 +15,7 @@ const SERTIFIKA_IKONLARI = [
 const sertifikalar = SERTIFIKA_IKONLARI.map((ikon, i) => ({ ikon, ...(h.sertifikalar?.[i] ?? {}) }))
   .filter((s) => s.baslik);
 ---
-<BaseLayout title="Merhaba, ben Melis — Zararsız Yaşam">
+<BaseLayout title="Merhaba, ben Melis — Zararsız Yaşam" description={h.lead}>
 
 <section class="hero">
   <div class="wrap hero-grid">

@@ -1,7 +1,15 @@
 ---
 import "../styles/global.css";
 import { metinler } from "../site.js";
-const { title = "Zararsız Yaşam — Melis Zararsız", description = "Mindfulness temelli koçluk, yin yoga ve meditasyon ekseninde bilinçli bir yaşam için çalışmalar, yazılar ve buluşmalar." } = Astro.props;
+const {
+  title = "Zararsız Yaşam — Melis Zararsız",
+  description = "Mindfulness temelli koçluk, yin yoga ve meditasyon ekseninde bilinçli bir yaşam için çalışmalar, yazılar ve buluşmalar.",
+  ogImage = "/assets/img/og-default.jpg",
+  ogType = "website",
+  publishedTime,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
 const base = import.meta.env.BASE_URL;
 const alt = metinler.altbilgi;
 
@@ -12,6 +20,29 @@ const KANONIK_HOST = "meliszararsiz.com";
 const kanonik = new URL(Astro.url.pathname, Astro.site).href;
 // Önizleme (ozgasl.github.io) ve yerel derlemeler indekslenmesin.
 const canliMi = Astro.site?.hostname === KANONIK_HOST;
+
+const ogImageUrl = /^https?:\/\//i.test(ogImage)
+  ? ogImage
+  : new URL(`${base}${String(ogImage).replace(/^\/+/, "")}`, Astro.site).href;
+
+const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+
+const normPath = (p: string) => (p.endsWith("/") ? p : `${p}/`);
+const curPath = normPath(Astro.url.pathname);
+const isNavActive = (yol: string) => {
+  const target = normPath(`${base}${yol}`);
+  return curPath === target || curPath.startsWith(target);
+};
+
+const navLinks = [
+  { yol: "hakkimda/", etiket: "Hakkımda" },
+  { yol: "birlikte-calisalim/", etiket: "Birlikte Çalışalım" },
+  { yol: "bulusmalar/", etiket: "Buluşmalar" },
+  { yol: "blog/", etiket: "Blog Yazıları" },
+  { yol: "kitap/", etiket: "Kitap" },
+  { yol: "bonservisler/", etiket: "Bonservisler" },
+  { yol: "iletisim/", etiket: "İletişim" },
+];
 ---
 <!DOCTYPE html>
 <html lang="tr">
@@ -41,40 +72,70 @@ const canliMi = Astro.site?.hostname === KANONIK_HOST;
 </script>
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={kanonik} />
-{!canliMi && <meta name="robots" content="noindex, nofollow" />}
+{!noindex && <link rel="canonical" href={kanonik} />}
+{(!canliMi || noindex) && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Favicon & uygulama ikonları -->
+<link rel="icon" href={`${base}favicon.ico`} sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href={`${base}favicon-32x32.png`} />
+<link rel="icon" type="image/png" sizes="192x192" href={`${base}favicon-192x192.png`} />
+<link rel="apple-touch-icon" sizes="180x180" href={`${base}apple-touch-icon.png`} />
+
+<!-- Open Graph / Sosyal medya paylaşım kartları -->
+<meta property="og:site_name" content="Zararsız Yaşam" />
+<meta property="og:locale" content="tr_TR" />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{!noindex && <meta property="og:url" content={kanonik} />}
+<meta property="og:image" content={ogImageUrl} />
+{publishedTime && <meta property="article:published_time" content={publishedTime} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+{schemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
 </head>
 <body>
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
 <header>
   <div class="wrap nav">
-    <a class="brand" href={base} aria-label="Zararsız Yaşam">
-      <img class="brand-logo" src={`${base}assets/img/logo.png`} alt="Zararsız Yaşam">
+    <a class="brand" href={base}>
+      <img class="brand-logo" src={`${base}assets/img/logo.png`} width="235" height="360" alt="Zararsız Yaşam — Ana Sayfa">
     </a>
-    <nav>
+    <nav aria-label="Ana menü">
       <ul class="menu" id="menu">
-        <li><a href={`${base}hakkimda/`}>Hakkımda</a></li>
-        <li><a href={`${base}birlikte-calisalim/`}>Birlikte Çalışalım</a></li>
-        <li><a href={`${base}bulusmalar/`}>Buluşmalar</a></li>
-        <li><a href={`${base}blog/`}>Blog Yazıları</a></li>
-        <li><a href={`${base}kitap/`}>Kitap</a></li>
-        <li><a href={`${base}bonservisler/`}>Bonservisler</a></li>
-        <li><a href={`${base}iletisim/`}>İletişim</a></li>
+        {navLinks.map((n) => (
+          <li>
+            <a
+              href={`${base}${n.yol}`}
+              aria-current={isNavActive(n.yol) ? "page" : undefined}
+            >
+              {n.etiket}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
-    <button class="burger" id="burger" aria-label="Menü"><span></span><span></span><span></span></button>
+    <button type="button" class="burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
-<main>
+<main id="icerik">
 <slot />
 </main>
 <footer>
   <div class="wrap foot">
     <div class="foot-col foot-brand">
-      <a class="brand" href={base} aria-label="Zararsız Yaşam">
-        <img class="brand-logo foot-logo" src={`${base}assets/img/logo-altbilgi.png`} alt="Zararsız Yaşam">
+      <a class="brand" href={base}>
+        <img class="brand-logo foot-logo" src={`${base}assets/img/logo-altbilgi.png`} width="235" height="360" alt="Zararsız Yaşam — Ana Sayfa">
       </a>
     </div>
     <div class="foot-col">
@@ -86,6 +147,8 @@ const canliMi = Astro.site?.hostname === KANONIK_HOST;
         <li><a href={`${base}blog/`}>Blog Yazıları</a></li>
         <li><a href={`${base}kitap/`}>Kitap</a></li>
         <li><a href={`${base}bonservisler/`}>Bonservisler</a></li>
+        <li><a href={`${base}iletisim/`}>İletişim</a></li>
+        <li><a href={`${base}gizlilik/`}>Gizlilik ve Çerezler</a></li>
       </ul>
     </div>
     <div class="foot-col">
@@ -97,14 +160,14 @@ const canliMi = Astro.site?.hostname === KANONIK_HOST;
         <li><a href={alt.youtube_link} target="_blank" rel="noopener">{alt.youtube_etiket}</a></li>
       </ul>
       <div class="social">
-        <a href={alt.instagram_link} target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-        <a href={alt.spotify_link} target="_blank" rel="noopener" aria-label="Spotify"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 10c3-1 6-.6 8.5.8M8 13c2.3-.7 4.7-.4 6.7.7M8.5 16c1.7-.5 3.5-.3 5 .5"/></svg></a>
-        <a href={alt.youtube_link} target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M11 9.5l4 2.5-4 2.5z" fill="currentColor" stroke="none"/></svg></a>
-        <a href={`mailto:${alt.eposta}`} aria-label="E-posta"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+        <a href={alt.instagram_link} target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href={alt.spotify_link} target="_blank" rel="noopener" aria-label="Spotify"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 10c3-1 6-.6 8.5.8M8 13c2.3-.7 4.7-.4 6.7.7M8.5 16c1.7-.5 3.5-.3 5 .5"/></svg></a>
+        <a href={alt.youtube_link} target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M11 9.5l4 2.5-4 2.5z" fill="currentColor" stroke="none"/></svg></a>
+        <a href={`mailto:${alt.eposta}`} aria-label="E-posta"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
       </div>
     </div>
   </div>
-  <div class="legal">{alt.telif}</div>
+  <div class="legal">{alt.telif} · <a href={`${base}gizlilik/`} style="text-decoration:underline;text-underline-offset:3px">Gizlilik ve Çerezler</a></div>
 </footer>
 <script is:inline>
   (function() {
@@ -140,15 +203,21 @@ const canliMi = Astro.site?.hostname === KANONIK_HOST;
     var burger = document.getElementById('burger');
     var menu = document.getElementById('menu');
     if (!burger || !menu) return;
-    burger.addEventListener('click', function () {
-      var open = menu.classList.toggle('open');
+    function setOpen(open) {
+      menu.classList.toggle('open', open);
       burger.classList.toggle('open', open);
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    burger.addEventListener('click', function () {
+      setOpen(!menu.classList.contains('open'));
     });
     menu.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
-        menu.classList.remove('open');
-        burger.classList.remove('open');
+      if (e.target.tagName === 'A') setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('open')) {
+        setOpen(false);
+        burger.focus();
       }
     });
   })();

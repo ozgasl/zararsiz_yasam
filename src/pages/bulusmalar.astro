@@ -55,7 +55,7 @@ const meetups = await Promise.all(
   })
 );
 ---
-<BaseLayout title="Buluşmalar — Zararsız Yaşam">
+<BaseLayout title="Buluşmalar — Zararsız Yaşam" description={b.lead}>
 
 <section class="bls-hero">
   <div class="wrap bls-hero-wrap">
@@ -79,7 +79,7 @@ const meetups = await Promise.all(
     <div class="services">
       {meetups.map(({ slug, title, icon, active, postCount, href, Content }) => (
         <div class="service reveal" id={slug}>
-          <div class="svc-ico" set:html={`<svg viewBox="0 0 24 24">${icon}</svg>`} />
+          <div class="svc-ico" set:html={`<svg aria-hidden="true" viewBox="0 0 24 24">${icon}</svg>`} />
           <h3>{title} {active && <span class="badge-aktif">Aktif</span>}</h3>
           <div class="svc-text"><Content /></div>
           <a class="txtlink meet-archive" href={href}>
@@ -101,7 +101,7 @@ const meetups = await Promise.all(
       <p class="eyebrow">{b.kimler_ustbaslik}</p>
       <span class="q">&ldquo;</span>
       <blockquote set:html={mdSatir(b.kimler_alinti)}></blockquote>
-      <p style="color:#D8D3BE;font-size:1.05rem;margin-top:16px" set:html={mdSatir(b.kimler_not)}></p>
+      <p style="color:#E2DDD0;font-size:1.05rem;margin-top:16px" set:html={mdSatir(b.kimler_not)}></p>
     </div>
   </div>
 </section>
@@ -111,7 +111,7 @@ const meetups = await Promise.all(
     <div class="reveal" style="background:var(--sand);border-radius:28px;padding:50px 30px;max-width:640px;margin:0 auto">
       <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;margin-bottom:16px">Duyurulardan Haberdar Olun</h2>
       <p style="color:var(--muted);max-width:34em;margin:0 auto 28px;font-size:1.1rem">Yeni buluşmalar için bültene katılın ya da doğrudan yazın.</p>
-      <a class="btn btn-primary" href="mailto:ben@meliszararsiz.com">İletişime geçin →</a>
+      <a class="btn btn-primary" href={`mailto:${metinler.altbilgi.eposta}`}>İletişime geçin →</a>
     </div>
   </div>
 </section>

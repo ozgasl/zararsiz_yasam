@@ -1,26 +1,113 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+import { slugify, firstImage, excerpt } from "../../utils.js";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog", ({ data }) => !data.draft);
-  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+  const posts = (await getCollection("blog", ({ data }) => !data.draft))
+    .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
+  return posts.map((post, i) => ({
+    params: { slug: post.slug },
+    props: {
+      post,
+      newer: i > 0 ? { slug: posts[i - 1].slug, title: posts[i - 1].data.title } : null,
+      older: i < posts.length - 1 ? { slug: posts[i + 1].slug, title: posts[i + 1].data.title } : null,
+    },
+  }));
 }
 
-const { post } = Astro.props;
+const { post, newer, older } = Astro.props;
 const { Content } = await post.render();
 const d = new Date(post.data.date);
 const dateStr = d.toLocaleDateString("tr-TR", { year: "numeric", month: "long", day: "numeric" });
 const base = import.meta.env.BASE_URL;
+const desc = excerpt(post.body) || `${post.data.title} — Melis Zararsız`;
+const ogImg = post.data.cover || firstImage(post.body) || "/assets/img/og-default.jpg";
+const postUrl = new URL(`${base}blog/${post.slug}/`, Astro.site).href;
+const ogImgAbs = /^https?:\/\//i.test(ogImg)
+  ? ogImg
+  : new URL(`${base}${String(ogImg).replace(/^\/+/, "")}`, Astro.site).href;
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  description: desc,
+  datePublished: d.toISOString(),
+  inLanguage: "tr-TR",
+  url: postUrl,
+  image: ogImgAbs,
+  author: {
+    "@type": "Person",
+    name: "Melis Zararsız",
+    url: Astro.site?.href ?? "https://meliszararsiz.com/",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Zararsız Yaşam",
+  },
+};
+
+const cats = [...new Set((post.data.categories ?? []).map((c: string) => c.trim()).filter(Boolean))];
 ---
 
-<BaseLayout title={`${post.data.title} — Zararsız Yaşam`}>
+<BaseLayout
+  title={`${post.data.title} — Zararsız Yaşam`}
+  description={desc}
+  ogImage={ogImg}
+  ogType="article"
+  publishedTime={d.toISOString()}
+  jsonLd={articleSchema}
+>
   <article class="prose">
     {post.data.cover && <img class="post-cover" src={`${base}${post.data.cover.replace(/^\//, "")}`} alt={post.data.title}>}
-    {post.data.categories?.[0] && <p class="eyebrow">{post.data.categories[0]}</p>}
+    {cats.length > 0 && (
+      <p class="eyebrow post-cats">
+        {cats.map((c, idx) => (
+          <>
+            {idx > 0 && <span aria-hidden="true"> · </span>}
+            <a href={`${base}kategori/${slugify(c)}/`}>{c}</a>
+          </>
+        ))}
+      </p>
+    )}
     <h1>{post.data.title}</h1>
-    <p class="post-meta">{dateStr}</p>
+    <time class="post-meta" datetime={d.toISOString().slice(0, 10)}>{dateStr}</time>
     <Content />
-    <p style="margin-top:40px"><a class="txtlink" href={`${base}blog/`}>← Tüm Yazılar</a></p>
+    {(newer || older) && (
+      <nav class="post-nav" aria-label="Diğer yazılar">
+        <div class="post-nav-item">
+          {newer && (
+            <a href={`${base}blog/${newer.slug}/`}>
+              <span class="eyebrow">← Daha Yeni</span>
+              <span class="post-nav-title">{newer.title}</span>
+            </a>
+          )}
+        </div>
+        <div class="post-nav-item post-nav-right">
+          {older && (
+            <a href={`${base}blog/${older.slug}/`}>
+              <span class="eyebrow">Daha Eski →</span>
+              <span class="post-nav-title">{older.title}</span>
+            </a>
+          )}
+        </div>
+      </nav>
+    )}
+    <p style="margin-top:32px"><a class="txtlink" href={`${base}blog/`}>← Tüm Yazılar</a></p>
   </article>
 </BaseLayout>
+
+<style>
+.post-cats a { color: inherit; text-decoration: none; }
+.post-cats a:hover { color: var(--wine); text-decoration: underline; }
+.post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+.post-nav-item a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); }
+.post-nav-right { text-align: right; }
+.post-nav-title { font-family: "Cormorant Garamond", serif; font-size: 1.25rem; line-height: 1.25; color: var(--ink); transition: color .2s; }
+.post-nav-item a:hover .post-nav-title { color: var(--wine); }
+@media (max-width: 560px) {
+  .post-nav { grid-template-columns: 1fr; }
+  .post-nav-right { text-align: left; }
+}
+</style>

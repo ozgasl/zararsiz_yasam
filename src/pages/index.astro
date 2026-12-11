@@ -81,8 +81,28 @@ const hizmetler = HIZMET_YUVALARI.map((yuva, i) => ({ ...yuva, ...(ana.hizmetler
 
 // Kitap satışa çıktığında "Yakında" pili yerini Satın Al butonuna bırakır.
 const satista = kitapAyarlari.satista_mi === true;
+const alt = metinler.altbilgi;
+const siteOrigin = Astro.site?.href ?? "https://meliszararsiz.com/";
+const homeSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Zararsız Yaşam",
+    url: siteOrigin,
+    inLanguage: "tr-TR",
+    description: ana.hero_paragraf,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Melis Zararsız",
+    url: siteOrigin,
+    jobTitle: "Mindfulness Temelli Koç, Yin Yoga ve Meditasyon Eğitmeni, Yazar",
+    sameAs: [alt.instagram_link, alt.spotify_link, alt.youtube_link].filter(Boolean),
+  },
+];
 ---
-<BaseLayout>
+<BaseLayout description={ana.hero_paragraf} jsonLd={homeSchema}>
 
 
 <!-- HERO -->
@@ -106,6 +126,7 @@ const satista = kitapAyarlari.satista_mi === true;
             srcset={heroFoto.srcset}
             width={heroFoto.width}
             height={heroFoto.height}
+            fetchpriority="high"
             alt={ana.hero_foto_alt}
           />
         </picture>
@@ -135,7 +156,7 @@ const satista = kitapAyarlari.satista_mi === true;
         <p set:html={mdSatir(kitap.tanitim)}></p>
         <div class="book-actions">
           {satista
-            ? <a class="btn btn-primary" href={`${base}kitap/`}>{kitapAyarlari.satin_al_etiketi}</a>
+            ? <a class="btn btn-primary" href={`${base}kitap/#satin-al`}>{kitapAyarlari.satin_al_etiketi}</a>
             : <span class="badge-soon">{kitapAyarlari.yakinda_etiketi}</span>}
           <a class="txtlink" href={`${base}kitap/`}>Kitap Hakkında →</a>
           <a class="txtlink" href={`${base}kitap/#etkinlikler`}>İmza Günleri →</a>
@@ -156,7 +177,7 @@ const satista = kitapAyarlari.satista_mi === true;
     <div class="services">
       {hizmetler.map((h) => (
         <div class="service reveal">
-          <div class="svc-ico" set:html={`<svg viewBox="0 0 24 24">${h.ikon}</svg>`} />
+          <div class="svc-ico" set:html={`<svg aria-hidden="true" viewBox="0 0 24 24">${h.ikon}</svg>`} />
           <h3>{h.baslik}</h3>
           <p set:html={mdSatir(h.aciklama)}></p>
           <a class="txtlink" href={h.href}>Detaylar →</a>
@@ -179,7 +200,7 @@ const satista = kitapAyarlari.satista_mi === true;
         <p class="banner-title">Son Videom</p>
         {latestVideo ? (
           <a class="banner-media" href={latestVideo.url} target="_blank" rel="noopener" aria-label={latestVideo.title || "Zararsız Yaşam YouTube kanalı"}>
-            <img src={latestVideo.thumbnail} alt={latestVideo.title || "Zararsız Yaşam son video"} loading="lazy">
+            <img src={latestVideo.thumbnail} width="480" height="360" alt={latestVideo.title || "Zararsız Yaşam son video"} loading="lazy">
           </a>
         ) : (
           <a class="banner-media" href="https://www.youtube.com/c/zararsizyasam" target="_blank" rel="noopener" aria-label="Zararsız Yaşam YouTube kanalı">
@@ -202,7 +223,7 @@ const satista = kitapAyarlari.satista_mi === true;
           <a class="meet-card" href={m.href}>
             <div class={`ph${m.alt ? " alt" : ""}`}>
               {m.active && <span class="meet-badge">Aktif</span>}
-              <img src={`${base}assets/img/bulusmalar/${m.image}`} alt={m.title} loading="lazy">
+              <img src={`${base}assets/img/bulusmalar/${m.image}`} alt="" loading="lazy">
             </div>
             <div class="label">{m.title}</div>
           </a>

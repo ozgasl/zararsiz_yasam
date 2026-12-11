@@ -2,7 +2,11 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 const base = import.meta.env.BASE_URL;
 ---
-<BaseLayout title="Sayfa bulunamadı — Zararsız Yaşam">
+<BaseLayout
+  title="Sayfa bulunamadı — Zararsız Yaşam"
+  description="Aradığınız sayfa bulunamadı."
+  noindex={true}
+>
 
 <section class="hata-sec">
   <div class="wrap hata-wrap">
