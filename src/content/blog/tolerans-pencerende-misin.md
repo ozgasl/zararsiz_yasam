@@ -23,7 +23,7 @@ draft: false
 legacyUrl: /tolerans-pencerende-misin/
 ---
 
-![](/images/blog/tolerans.png)
+![](/images/blog/tolerans.webp)
 
 **Gabor Maté** ismini ilk kez **Zeynep Aksoy**'dan duymuştum, yin yoga eğitmenlik eğitimi alırken.
 

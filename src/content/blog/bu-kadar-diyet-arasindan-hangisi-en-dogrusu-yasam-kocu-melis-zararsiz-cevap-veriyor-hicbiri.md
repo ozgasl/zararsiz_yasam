@@ -18,6 +18,6 @@ Katılım sayısı sınırlı olacağından 5 Ocak 2018 tarihine kadar ön kayı
 **Saat: 12:30 – 13:30**
 **Ücret: 15 TL**
 **Yer: Kozmos Yaşam Merkezi**
-**[http://www.meliszararsiz.com/](https://l.facebook.com/l.php?u=http%3A%2F%2Fwww.meliszararsiz.com%2F&h=ATO3UIphhDnT-bAYH6ndiyHF433bO6zppsLmzZIKguWkEFt1zFr4-KUFOhkeNfxGPkyrjqrfkroivaMzYiC0uL29tPIBVryFHjXKrTrtVI9XnMlM7-kL6s4ZtqmSx7anjWZT0FXMwOlxFCv4tDkLnTUYJsGyZ0UXFPpKMcdxD3IKwZ4)**
+**[meliszararsiz.com](https://meliszararsiz.com/)**
 **instagram: zararsiz\_yasam**
 **facebook: melisilezararsizyasam**

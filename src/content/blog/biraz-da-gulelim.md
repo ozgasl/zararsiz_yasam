@@ -14,4 +14,4 @@ Bir karakter yarattık bendenizden: **Kuantum Beril.**
 Spiritüel dünyada yogayı, meditasyonu, enerjileri, reikiyi, benzer disiplinleri sömürerek hem komik duruma düşen hem de maalesef insanları kandıran, kendi hayatına hiçbir şekilde geçiremediği öğretileri anlatmaya kalkan, haksız kazanç sağlamaya çalışan bazı kişileri hicvetmek istedik aslında. Yani kendi yaptığımız işin kötü örneklerini hicvetmek istedik biraz, affola :)
 Bir örnek video şurada, sizleri de biraz güldüreyim istedim burada da paylaşarak.
 Kuantum Beril'in maceralarını [4er media](https://www.youtube.com/channel/UCY1rvBbPCmxiyCAcsS-vu_g)'dan takipte kalın :)
-https://www.youtube.com/watch?v=A\_d8pp1dO64
+https://www.youtube.com/watch?v=A_d8pp1dO64

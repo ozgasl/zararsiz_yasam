@@ -6,7 +6,7 @@ draft: false
 legacyUrl: /yoga-egitmeni-olmak/
 ---
 
-![](/images/blog/Ekran%20Resmi%202026-07-21%2017.32.47.png "herkes için spor federasyonu")
+![](/images/blog/Ekran%20Resmi%202026-07-21%2017.32.47.webp "herkes için spor federasyonu")
 
 Yoga disiplini uzun yıllardır ülkemizde uygulanıyor, dersler, kurslar, stüdyolar mevcut. Ancak içeriği hala tam olarak anlaşılmış olmayabiliyor ve işin eğitim kısmının doğru bir şekilde oturması her şeyde olduğu gibi zaman alabiliyor.
 

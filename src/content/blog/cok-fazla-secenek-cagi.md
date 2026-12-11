@@ -22,7 +22,7 @@ draft: false
 legacyUrl: /cok-fazla-secenek-cagi/
 ---
 
-[![](/images/blog/Ekran%20Resmi%202026-07-21%2017.36.19.png)](https://www.instagram.com/themanicserenity/)
+[![](/images/blog/Ekran%20Resmi%202026-07-21%2017.36.19.webp)](https://www.instagram.com/themanicserenity/)
 
 Benjamin David Zaemisch ve GG
 

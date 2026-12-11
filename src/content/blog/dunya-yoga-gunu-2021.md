@@ -20,7 +20,7 @@ draft: false
 legacyUrl: /dunya-yoga-gunu-2021/
 ---
 
-![](/images/blog/Ekran%20Resmi%202026-07-21%2021.27.59.png)
+![](/images/blog/Ekran%20Resmi%202026-07-21%2021.27.59.webp)
 
 Merhaba!
 

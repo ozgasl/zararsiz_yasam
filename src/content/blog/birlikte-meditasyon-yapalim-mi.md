@@ -21,4 +21,4 @@ Meditasyon hayatın bir parçası haline gelince, koçluk hizmeti verdiğim dan�
 
 Youtube kanalımdaki yeni videomda, dilim döndüğünce, uzunca anlattım meditasyonun ne olduğunu, ne olmadığını ve videonun son 6-7 dakikasında birlikte yapabileceğimiz bir meditasyon yönlendirmesi bölümü ekledim. Umarım faydalı olur. Yorumlarınızı beklerim.
 
-https://youtu.be/Bge4YqC\_KMk
+https://youtu.be/Bge4YqC_KMk

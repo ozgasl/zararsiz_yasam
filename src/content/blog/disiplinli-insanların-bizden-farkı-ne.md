@@ -13,7 +13,7 @@ tags:
 draft: false
 ---
 
-![](/images/blog/blog.png)
+![](/images/blog/blog.webp)
 
 Disiplinli insanlara baktığımızda bazen onların bizden farklı olduğunu düşünüyoruz. Sanki doğuştan daha güçlü iradeleri var. Spor yapmayı seviyorlar, sağlıklı beslenmek onlara kolay geliyor, düzenlerini hiç bozmuyorlar, canları ne isterse istesin hedeflerinden şaşmıyorlar.
 

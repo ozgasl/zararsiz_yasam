@@ -24,7 +24,7 @@ draft: false
 legacyUrl: /yazmak-iyi-gelir/
 ---
 
-![](/images/blog/yazanmel.png)
+![](/images/blog/yazanmel.webp)
 
 Üç yaşımda okuma yazma öğrenmişim. Beş yaşımda ilkokula başlatmışlar. 17 yaşımda liseden mezun oldum, sonra bir üniversite, iki yüksek lisans bitirdim. Edebiyat, sinema, dil okudum. Editör, yazar, çevirmen, gazeteci oldum. Yetmedi, 30'lu yaşlarımdan sonra yoga ve meditasyon kolaylaştırıcısı ve yaşam koçu oldum. Bunların hiçbirini olmadım aslında, bunları yaptım.
 

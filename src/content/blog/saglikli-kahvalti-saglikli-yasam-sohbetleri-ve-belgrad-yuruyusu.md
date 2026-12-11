@@ -10,4 +10,4 @@ draft: false
 **![](/images/blog/belgrad2.jpg)1-7 Nisan Dünya Sağlık Günü Ve Kanser Haftası** sebebiyle bir ilaç firması çalışanlarına bir sağlıklı yaşam etkinliği düzenledi. 9 Nisan Pazartesi sabahı Kemer Country'de yaklaşık 35 kişi kadar bir ekip olarak sağlıklı bir kahvaltı eşliğinde sağlıklı beslenme sohbetleri yaptık. Ardından Belgrad Ormanı'na giderek tam 6 kilometreyi birlikte hızlı tempo yürüdük.
 ![](/images/blog/belgrad1.jpg)
 D Event'e teşekkürler.
-[video width="480" height="848" mp4="/images/blog/2018-04-12-VIDEO-00000082.mp4"][/video]
+<video controls preload="metadata" width="480" height="848" src="/images/blog/2018-04-12-VIDEO-00000082.mp4"></video>
