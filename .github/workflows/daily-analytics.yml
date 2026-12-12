@@ -1,0 +1,45 @@
+name: Günlük İstatistik E-postası
+
+# Her sabah Türkiye saatiyle 09:00'da (UTC 06:00) GA4 verilerinden
+# önceki günün özetini çekip Melis'e e-posta olarak gönderir.
+#
+# GEREKLİ GITHUB SECRETS (Settings → Secrets and variables → Actions):
+#   GA4_PROPERTY_ID           -> GA4 sayısal mülk kimliği (ör. 123456789)
+#   GA4_SERVICE_ACCOUNT_JSON  -> Google Cloud Service Account JSON anahtarı
+#   SMTP_HOST                 -> Alastyr mail sunucusu (ör. mail.meliszararsiz.com)
+#   SMTP_PORT                 -> 465 (SSL) veya 587 (STARTTLS)
+#   SMTP_USER                 -> Gönderici e-posta (ör. ben@meliszararsiz.com)
+#   SMTP_PASS                 -> Gönderici e-posta şifresi
+#   REPORT_TO_EMAIL           -> Alıcı e-posta (opsiyonel, varsayılan ben@meliszararsiz.com)
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  send-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: GA4 raporunu çek ve e-postayı gönder
+        env:
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          REPORT_TO_EMAIL: ${{ secrets.REPORT_TO_EMAIL }}
+        run: node scripts/send-analytics-report.mjs

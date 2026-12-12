@@ -13,5 +13,8 @@
     "@astrojs/sitemap": "^3.2.1",
     "astro": "^4.16.18",
     "marked": "^18.0.9"
+  },
+  "devDependencies": {
+    "nodemailer": "^10.6.6"
   }
 }
