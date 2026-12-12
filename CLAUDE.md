@@ -273,11 +273,10 @@ HANDOVER.md         Melis'e yönelik devir teslim dokümanı
    bunların 63'ünü tutuyor — hepsini kurtarma, küratörlük yap. Alastyr
    cPanel'de JetBackup varsa oradan da bakılacak (Restore'a basılmayacak;
    indirip içinden sadece `wp-content/uploads` çıkarılacak).
-2. **Bülten** — Melis'in kararı bekleniyor. Yazacaksa Kit/MailerLite hosted
-   kayıt sayfası açacak, URL verilecek, sitedeki butonlar oraya bağlanacak
-   (çift onay + KVKK rıza metni). Yazmayacaksa bülten dili siteden
-   kaldırılacak. Geçtiği yerler: `kitap.astro`, `bulusmalar.astro`,
-   `iletisim.astro` (SSS).
+2. **Bülten (kapandı, Aralık 2026)** — Melis bültenden vazgeçti; şimdilik
+   siteden "bülten" kelimesi tamamen kaldırıldı (`kitap.astro`,
+   `bulusmalar.astro`, `iletisim.astro`), yerine standart doğrudan e-posta
+   kutusu kondu. İleride isterse tekrar açılabilir.
 3. **Eski kişisel diyet/kilo yazıları** — Melis'in kendi tarihsel yazıları,
    olduğu gibi taşındı. Öne çıkarma vs. arşivleme **editoryal kararı onun**.
 

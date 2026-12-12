@@ -92,11 +92,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(244,238,226,.86);backdro
 /* Satın Al popup */
 .sa-overlay{position:fixed;inset:0;background:rgba(46,37,29,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000}
 .sa-overlay[hidden]{display:none}
-.sa-modal{position:relative;background:var(--cream,#F4EEE2);border-radius:24px;padding:40px 36px;max-width:420px;width:100%;text-align:center;box-shadow:0 30px 60px -20px rgba(46,37,29,.5)}
+.sa-modal{position:relative;background:var(--cream,#F4EEE2);border-radius:24px;padding:40px 36px;max-width:440px;width:100%;text-align:center;box-shadow:0 30px 60px -20px rgba(46,37,29,.5)}
 .sa-lead{color:var(--muted);font-size:1rem;margin:12px 0 26px}
 .sa-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:1.1rem;color:var(--muted);cursor:pointer;line-height:1;padding:6px}
-.sa-stores{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-.sa-store{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 24px;border:1px solid var(--line);border-radius:16px;opacity:.55;min-width:110px}
+.sa-stores{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.sa-store{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;opacity:.55;flex:0 1 calc(50% - 7px);min-width:140px}
 .sa-store-name{font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:600;color:var(--wine)}
 .sa-soon{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 /* Kitap satışa çıkınca (panelden "Satışta mı?") mağaza kutusu tıklanabilir olur. */

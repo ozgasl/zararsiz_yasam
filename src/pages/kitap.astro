@@ -279,13 +279,9 @@ const bookSchema: any[] = [
 <section style="padding:0 0 80px">
   <div class="wrap" style="text-align:center">
     <div class="reveal" style="background:var(--sand);border-radius:28px;padding:50px 30px;max-width:640px;margin:0 auto">
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;margin-bottom:16px">Haberdar Olun</h2>
-      <p style="color:var(--muted);max-width:34em;margin:0 auto 28px;font-size:1.1rem">
-        {satista
-          ? "Söyleşiler, imza günleri ve yeni duyurular için bültene katılın ya da doğrudan yazın."
-          : "Satış tarihi, söyleşiler ve imza günleri için bültene katılın."}
-      </p>
-      <a class="btn btn-outline" href={`mailto:${eposta}?subject=Kabuk%20Etkinlik%20Duyuruları`}>Bültene Kaydolun</a>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;margin-bottom:16px">Birlikte başlayalım</h2>
+      <p style="color:var(--muted);max-width:34em;margin:0 auto 28px;font-size:1.1rem">Soru sormak veya rezervasyon için bana doğrudan yazabilirsiniz.</p>
+      <a class="btn btn-primary" href={`mailto:${eposta}`}>{eposta}</a>
     </div>
   </div>
 </section>
