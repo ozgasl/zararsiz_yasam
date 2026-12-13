@@ -9,7 +9,7 @@ tags:
   - kabuk
   - kitap
   - kişisel gelişim
-draft: true
+draft: false
 ---
 
 ![](/images/blog/WhatsApp%20Image%202026-12-12%20at%2015.20.48.webp)
