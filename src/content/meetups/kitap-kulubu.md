@@ -3,6 +3,7 @@ title: Kitap Kulübü
 icon: kitap
 category: Kitap Kulübü
 order: 1
+active: true
 draft: false
 ---
 
